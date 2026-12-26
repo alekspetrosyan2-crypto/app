@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   CodeAndOS v26 — Code & Operating Systems
+  </title>
+  <link href="style.css?v=26" rel="stylesheet"/>
+  <script defer="" src="questions.js?v=26">
+  </script>
+  <script defer src="i18n.js?v=26"></script>
+  <script defer src="practice.js?v=26"></script>
+  <script defer src="bank-index.js?v=26"></script>
+  <script defer src="curriculum-engine.js?v=26"></script>
+  <script defer="" src="script.js?v=26">
+  </script>
+ </head>
+ <body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <header>
+   <a class="logo cos-logo" href="index.html" aria-label="CodeAndOS home">
+    <b class="brand">&lt;/&gt;</b>
+    <span class="cos-wordmark">CodeAndOS<small>CODE &amp; OPERATING SYSTEMS</small></span>
+   </a>
+   <nav class="nav" aria-label="Main navigation">
+    <button id="navLearn" type="button" hidden>Ուսուցում</button>
+    <button id="navProfile" type="button" hidden>Իմ պրոֆիլը</button>
+    <button id="navAdmin" hidden type="button">Admin Panel</button>
+    <span id="user"></span>
+    <button hidden id="logout">Դուրս գալ</button>
+   </nav>
+  </header>
+  <main id="mainContent">
+   <div class="settings">
+    <label>
+     🌐
+     <select id="lang">
+      <option value="en" selected>English</option>
+      <option value="pt">Português</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="hy">Հայերեն</option>
+      <option value="ru">Русский</option>
+      <option value="de">Deutsch</option>
+      <option value="cs">Čeština</option>
+      <option value="zh">中文</option>
+     </select>
+    </label>
+    <div class="swatches">
+     <span id="bgLabel">
+     </span>
+     <button aria-label="Purple white" data-color="light" style="--dot:#a78bfa">
+     </button>
+     <button aria-label="Purple dark" data-color="dark" style="--dot:#21182f">
+     </button>
+     <button aria-label="Blue" data-color="blue" style="--dot:#4b91ed">
+     </button>
+     <button aria-label="Green" data-color="green" style="--dot:#32aa7d">
+     </button>
+    </div>
+   </div>
+   <section class="auth-layout" id="login">
+    <div class="auth-visual">
+     <div class="binary-rain" id="loginRain" aria-hidden="true"></div>
+     <div class="auth-visual-content"><span class="auth-mark">&lt;/&gt;</span><h2>CodeAndOS</h2><p id="authVisualText">Սովորիր գրել կոդ, աշխատել համակարգերի հետ և զարգանալ։</p><div class="auth-terminal" aria-hidden="true"><span>developer@codeandos:~$</span> learn<br><span>✓</span> ready<span class="cursor-blink">_</span></div></div>
+    </div>
+    <div class="auth-form-panel panel">
+
+    <h1 id="authTitle">Մուտք</h1>
+    <div class="auth-tabs"><button type="button" id="loginTab" class="active">Մուտք</button><button type="button" id="registerTab">Գրանցվել</button></div>
+    <form id="loginForm" novalidate>
+     <label for="name" id="loginNameLabel">Օգտանուն</label>
+     <input id="name" maxlength="254" minlength="3" autocomplete="username" required placeholder="alex_dev / email">
+     <div id="registerFields" hidden>
+       <label for="email" id="emailLabel">Էլ․ փոստ</label>
+       <input id="email" type="email" maxlength="254" autocomplete="email" placeholder="alex@gmail.com">
+       <label for="birthDate" id="birthLabel">Ծննդյան ամսաթիվ (ըստ ցանկության)</label>
+       <input id="birthDate" type="date" min="1900-01-01" autocomplete="bday">
+<fieldset class="avatar-chooser"><legend id="regAvatarLegend">Ընտրիր ավատար</legend>
+ <div class="avatar-options">
+  <button type="button" id="regElliot" class="avatar-option" aria-pressed="false"><img src="elliot.webp" alt="Elliot" loading="lazy"><strong>Elliot</strong><span id="regBoy">Տղա</span></button>
+  <button type="button" id="regDarlene" class="avatar-option" aria-pressed="false"><img src="darlene.webp" alt="Darlene" loading="lazy"><strong>Darlene</strong><span id="regGirl">Աղջիկ</span></button>
+  <button type="button" id="regNeutral" class="avatar-option" aria-pressed="true"><span class="avatar-placeholder" aria-hidden="true">&lt;/&gt;</span><strong id="regNoAvatar">Չեզոք</strong></button>
+ </div></fieldset>
+     </div>
+     <label for="password" id="passwordLabel">Գաղտնաբառ</label>
+     <input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+     <div id="confirmWrap" hidden><label for="confirmPassword" id="confirmLabel">Կրկնել գաղտնաբառը</label><input id="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password"></div>
+     <div id="otpWrap"><label for="otp" id="otpLabel">Authenticator code (if enabled)</label><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000"></div>
+     <p id="authStatus" role="status"></p>
+     <button class="primary" id="authSubmit">Մուտք</button>
+    </form>
+    </div>
+   </section>
+   <section id="welcomeScreen" hidden>
+    <div id="welcomeRain" class="binary-rain" aria-hidden="true"></div>
+    <div class="welcome-orbit panel">
+     <div class="welcome-code" aria-hidden="true">&lt;/&gt;</div>
+     <h1 id="welcomeGreeting">Welcome</h1>
+     <p id="welcomeUsername"></p>
+     <button id="letsGo" class="primary" type="button">Let's go →</button>
+    </div>
+   </section>
+   <section hidden="" id="dashboard">
+    <div id="accountCreated" role="status" hidden></div>
+    <div class="hero">
+     <div>
+      <div class="tag">
+       <span id="heroTag">LEARN / CODE / MASTER</span>
+      </div>
+      <h1 id="welcome">
+      </h1>
+      <p>
+       <span id="heroDesc">Your journey to mastering technology.</span>
+      </p>
+      <small>
+       <span id="heroMeta">49 SUBJECTS · 3 LEVELS · 9 LANGUAGES</span>
+      </small>
+     </div>
+     <pre>┌─────────────────┐\n│   &lt; / &gt;         │\n│   learn();      │\n└─────────────────┘</pre>
+    </div>
+    <div class="stats overview">
+     <div class="panel">
+      ▤
+      <strong>
+       49
+      </strong>
+      <span>
+       <span id="subjectStat">Subjects</span>
+      </span>
+     </div>
+     <div class="panel">
+      ▱
+      <strong>
+       03
+      </strong>
+      <span>
+       <span id="levelStat">Levels</span>
+      </span>
+     </div>
+     <div class="panel">
+      ☆
+      <strong id="best">
+       0
+      </strong>
+      <span>
+       <span id="bestStat">Best score</span>
+      </span>
+     </div>
+    </div>
+    <h2 id="subjectLabel">
+    </h2>
+    <div class="categories" id="categories">
+    </div>
+    <input autocomplete="off" id="search" type="search"/>
+    <div class="topics" id="topics">
+    </div>
+    <h2 id="difficultyLabel">
+    </h2>
+    <div class="levels" id="levels">
+    </div>
+    <h2 id="countLabel">
+     Ընտրել հարցերի քանակը
+    </h2>
+    <div class="counts" id="counts">
+    </div>
+    <div class="panel selection">
+     <small>
+      <span id="selectionLabel">YOUR SELECTION</span>
+     </small>
+     <h2 id="topicLabel">
+     </h2>
+     <label>
+      <span id="sourceLabel">Source</span>
+      <select id="source">
+       <option value="ai">
+        AI
+       </option>
+       <option value="local" selected>
+        Offline
+       </option>
+       <option value="hybrid">Offline + AI</option>
+      </select>
+     </label>
+     <button id="prepareOffline" type="button" hidden>Համալրել Offline բազան (AI)</button>
+     <button id="checkOffline" type="button">Ստուգել Offline հարցերի քանակը</button>
+     <button id="testApi" type="button">Ստուգել AI կապը</button>
+     <button id="usePartial" type="button" hidden>Սկսել ստացված հարցերով</button>
+     <p id="offlineInfo" hidden></p>
+     <p id="status" role="status">
+     </p>
+     <button class="primary" id="start">
+     </button>
+<button id="openPractice" type="button" class="practice-launch">Practice</button>
+    </div>
+   </section>
+   <section id="profile" hidden>
+    <div class="profile-page-head">
+     <div><h1 id="profileHeading">Իմ պրոֆիլը</h1><p id="profileSubtitle">Հետևիր քո ուսումնական առաջընթացին։</p></div>
+     <button id="editProfile" class="primary" type="button">Խմբագրել պրոֆիլը</button>
+    </div>
+    <div class="profile-layout">
+     <div class="profile-main">
+      <article class="panel profile-card">
+       <div class="profile-cover"><div class="cover-code" aria-hidden="true">~/codeandos <span>❯</span> learn<br><span>✓</span> build · practice · grow</div></div>
+       <div class="profile-identity">
+        <div class="profile-avatar"><span id="avatarInitial"></span><img id="avatarImage" alt="Profile photo" hidden></div>
+        <div class="profile-identity-text"><h2 id="profileName"></h2><p id="profileHandle"></p><p id="profileBio"></p></div>
+       </div>
+       <div class="profile-focus" id="profileFocus"></div>
+      </article>
+      <div class="profile-metrics">
+       <article class="panel metric"><span id="metricXPLabel">Ընդհանուր XP</span><strong id="profileXP">0</strong><small>XP</small></article>
+       <article class="panel metric"><span id="metricTestsLabel">Ավարտված թեստեր</span><strong id="profileTests">0</strong><small id="metricTestsSub">Թեստ</small></article>
+       <article class="panel metric"><span id="metricAccuracyLabel">Ճշտություն</span><strong id="profileAccuracy">—</strong><small id="metricAccuracySub">Ճիշտ պատասխաններ</small></article>
+       <article class="panel metric"><span id="metricStreakLabel">Շարունակականություն</span><strong id="profileStreak">0</strong><small id="metricStreakSub">Օր անընդմեջ</small></article>
+      </div>
+      <article class="panel profile-section">
+       <div class="profile-section-title"><h2 id="historyHeading">Թեստերի պատմություն</h2><button id="historyToggle" type="button" hidden>Տեսնել բոլորը</button></div>
+       <div id="profileHistory"></div>
+      </article>
+     </div>
+     <aside class="profile-side">
+      <article class="panel profile-section level-card">
+       <div class="level-emblem" aria-hidden="true">⬡</div>
+       <small id="levelHeading">Քո մակարդակը</small>
+       <h2 id="profileLevel">Level 1</h2>
+       <p id="profileRank"></p>
+       <div class="track profile-track"><div id="profileProgress"></div></div>
+       <div class="level-progress-label"><span id="profileLevelXP">0 / 200 XP</span><span id="profileNextXP">200 XP</span></div>
+       <p id="levelExplain">Յուրաքանչյուր նոր ճիշտ պատասխան՝ +10 XP, առաջին հաջող թեստ՝ +20 XP։</p>
+      </article>
+      <article class="panel profile-section">
+       <h2 id="achievementHeading">Նվաճումներ</h2>
+       <div id="profileBadges"></div>
+      </article>
+      <article class="panel profile-section">
+       <h2 id="topHeading">Ուսումնական թեմաներ</h2>
+       <div id="profileTopics"></div>
+      </article>
+     </aside>
+    </div>
+    <article class="panel profile-section">
+     <h2 id="privacyHeading">Account data</h2>
+     <button id="exportAccount" type="button">Export my data</button>
+     <details id="deleteDetails">
+      <summary id="deleteSummary">Delete my account</summary>
+      <form id="deleteAccountForm">
+       <p id="deleteWarning">Permanently removes your account and learning history from the active database. Backups may retain data.</p>
+       <label><span id="deletePasswordLabel">Current password</span><input id="deletePassword" type="password" autocomplete="current-password" required maxlength="128"></label>
+       <button id="deleteAccount" type="submit">Delete account permanently</button>
+      </form>
+     </details>
+     <p id="privacyStatus" role="status"></p>
+    </article>
+    <article class="panel profile-section profile-edit" id="profileEditor" hidden>
+     <div class="profile-section-title"><h2 id="editHeading">Խմբագրել պրոֆիլը</h2><button id="closeEditor" type="button" aria-label="Close">✕</button></div>
+     <form id="profileForm">
+      <label><span id="nameLabel">Ցուցադրվող անուն</span><input id="displayName" maxlength="40" required></label>
+      <label><span id="bioLabel">Իմ մասին</span><textarea id="bioInput" maxlength="180" rows="3"></textarea></label>
+      <label><span id="focusLabel">Ուսումնական ուղղություն</span><select id="focusInput"><option value="">—</option><option>Programming</option><option>Operating Systems</option><option>Cybersecurity</option><option>DevOps</option><option>Security Analyst</option><option>Cloud</option></select></label>
+<fieldset class="avatar-chooser"><legend id="editAvatarLegend">Ընտրիր ավատար</legend>
+ <div class="avatar-options">
+  <button type="button" id="editElliot" class="avatar-option" aria-pressed="false"><img src="elliot.webp" alt="Elliot" loading="lazy"><strong>Elliot</strong><span id="editBoy">Տղա</span></button>
+  <button type="button" id="editDarlene" class="avatar-option" aria-pressed="false"><img src="darlene.webp" alt="Darlene" loading="lazy"><strong>Darlene</strong><span id="editGirl">Աղջիկ</span></button>
+  <button type="button" id="editNeutral" class="avatar-option" aria-pressed="true"><span class="avatar-placeholder" aria-hidden="true">&lt;/&gt;</span><strong id="editNoAvatar">Չեզոք</strong></button>
+ </div></fieldset>
+      <label><span id="photoLabel">Պրոֆիլի նկար</span><input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <button type="button" id="removeAvatar">Հեռացնել նկարը</button>
+      <p id="editStatus" role="status"></p>
+      <button class="primary" id="saveProfile" type="submit">Պահպանել</button>
+     </form>
+    </article>
+   </section>
+   <section id="practiceScreen" hidden>
+    <div class="practice-heading"><button type="button" id="practiceBack">← Menu</button><h1 id="practiceTitle">Practice</h1><span id="practiceTopic"></span></div>
+    <div class="practice-layout">
+     <aside class="panel practice-sidebar"><h2 id="taskListTitle">Tasks</h2><div id="practiceTasks"></div></aside>
+     <div class="panel practice-workspace">
+      <div class="practice-info"><h2 id="taskTitle"></h2><p id="taskDescription"></p><p class="practice-note" id="practiceNote"></p></div>
+      <div id="codeWorkspace"><div class="editor-head"><span id="editorFile"></span><div><button id="downloadCode" type="button">Download</button><button id="resetCode" type="button">Reset</button></div></div><div class="editor-body"><textarea spellcheck="false" id="codeEditor" aria-label="Code editor"></textarea></div></div>
+      <div id="terminalWorkspace" hidden><div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span id="terminalTitle">Terminal</span></div><pre id="terminalOutput" aria-live="polite">codeandos:~$</pre><form id="terminalForm"><label for="terminalInput">❯</label><input id="terminalInput" spellcheck="false" autocomplete="off" aria-label="Terminal command"><button type="submit" id="terminalSubmit">Enter</button></form></div>
+      <div class="practice-actions"><button id="checkCode" class="primary" type="button">Check</button><button id="showSolution" type="button">Solution</button><button id="nextTask" type="button">Next task</button></div>
+      <pre id="practiceFeedback" role="status"></pre>
+     </div>
+    </div>
+   </section>
+   <section class="panel quiz" hidden="" id="quiz">
+    <div class="heading">
+     <button id="back">
+      ← Menu
+     </button>
+     <span class="tag" id="quizLabel">
+     </span>
+    </div>
+    <div class="heading">
+     <span id="counter">
+     </span>
+     <span id="score">
+     </span>
+    </div>
+    <div class="track">
+     <div id="progress">
+     </div>
+    </div>
+    <p id="bufferStatus" role="status"></p>
+    <pre id="questionCode" class="question-code" hidden></pre>
+    <h2 id="question">
+    </h2>
+    <div id="answers">
+    </div>
+    <button id="reportQuestion" type="button" class="ghost">Report question</button>
+    <p aria-live="polite" id="feedback">
+    </p>
+    <button class="primary" disabled="" id="next">
+     Next →
+    </button>
+   </section>
+   <section class="panel quiz" hidden="" id="result">
+    <div class="tag">
+     <span id="completeLabel">03 / COMPLETE</span>
+    </div>
+    <h1 id="resultTitle">
+    </h1>
+    <p id="resultText">
+    </p>
+    <div class="result-stats"><div><span id="resultCorrectLabel">Correct</span><strong id="resultCorrect">0</strong></div><div><span id="resultWrongLabel">Wrong</span><strong id="resultWrong">0</strong></div><div><span id="resultPercentLabel">Total</span><strong id="resultPercent">0%</strong></div></div>
+    <p id="resultSaveStatus" role="status"></p>
+    <button type="button" id="saveResultAgain" hidden>Retry saving</button>
+    <button class="primary" id="retry">
+     Retry
+    </button>
+    <button id="home">Dashboard</button>
+    <details class="result-review" open><summary id="resultReviewTitle">Review answers</summary><div id="resultReview"></div></details>
+   </section>
+  </main>
+  <div id="streakOverlay" hidden aria-hidden="true"><div class="binary-rain" id="streakRain"></div><div id="streakMessage"></div></div>
+  <footer>
+   © 2026 CodeAndOS
+   <a href="sources.html" style="color:inherit">Sources &amp; licenses</a>
+   <span>
+    HTML · CSS · JAVASCRIPT
+   </span>
+  </footer>
+ </body>
+</html>

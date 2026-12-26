@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeAndOS · Admin</title>
+<link rel="stylesheet" href="/admin.css?v=24">
+<script defer src="/admin.js?v=24"></script>
+</head>
+<body>
+<header><a href="/" class="brand"><span class="mark">&lt;/&gt;</span><span>CodeAndOS <small>ADMIN</small></span></a><div class="header-right"><span id="adminName"></span><select id="language" aria-label="Language"><option value="en">English</option><option value="hy">Հայերեն</option><option value="ru">Русский</option></select><a class="button secondary" href="/" data-t="back">Back to learning</a></div></header>
+<main>
+<div class="intro"><h1 data-t="heading">Administration</h1><button id="refresh" data-t="refresh">Refresh</button></div>
+<section class="metrics" aria-label="Statistics">
+<article><span data-t="accounts">Registered accounts</span><strong id="accountCount">—</strong></article>
+<article><span data-t="admins">Administrators</span><strong id="adminsCount">—</strong></article>
+<article><span data-t="blocked">Blocked accounts</span><strong id="blockedCount">—</strong></article>
+<article><span data-t="quizzes">Completed tests</span><strong id="quizCount">—</strong></article>
+</section>
+<section class="panel">
+<div class="panel-head"><h2 data-t="users">Users</h2><form id="searchForm"><input id="search" maxlength="100" placeholder="Search username or email" aria-label="Search username or email"><button type="submit" data-t="search">Search</button></form></div>
+<p id="status" class="notice" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th data-t="username">Username</th><th data-t="email">Email</th><th data-t="role">Role</th><th data-t="state">Status</th><th>XP</th><th data-t="tests">Tests</th><th data-t="last">Last login</th><th data-t="action">Action</th></tr></thead><tbody id="users"></tbody></table></div>
+<div class="pagination"><button id="prev" data-t="prev">Previous</button><span id="pageInfo"></span><button id="next" data-t="next">Next</button></div>
+</section>
+<section class="panel" id="details" hidden>
+<div class="panel-head"><h2 id="detailTitle"></h2><button id="closeDetail" data-t="close">Close</button></div>
+<div id="detailData" class="detail-grid"></div>
+<h3 data-t="results">Recent results</h3><div id="results" class="table-scroll"></div>
+<div class="detail-actions"><button id="block" class="danger" hidden></button></div>
+</section>
+<section class="panel"><div class="panel-head"><h2 data-t="audit">Administrative activity</h2></div><div class="table-scroll"><table><thead><tr><th data-t="time">Time</th><th data-t="actor">Administrator</th><th data-t="target">Account</th><th data-t="action">Action</th></tr></thead><tbody id="audit"></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><h2 id="reportHeading">Question reports</h2></div><div class="table-scroll"><table><thead><tr><th data-t="target">Account</th><th data-t="topic">Topic</th><th>Report</th><th data-t="date">Date</th></tr></thead><tbody id="reports"></tbody></table></div></section>
+</main>
+</body></html>

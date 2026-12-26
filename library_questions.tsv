@@ -1,0 +1,297 @@
+# Topic | Level | Specific skill | Expression or code (\\n for newline) | Correct | Distractors
+Python|easy|math.sqrt|import math\nmath.sqrt(81)|9.0|8.0|81.0|3.0
+Python|easy|str.strip|"  alpha  ".strip()|"alpha"|"  alpha"|"alpha  "|"" 
+Python|easy|dict.get|{"port": 443}.get("host", "local")|"local"|None|443|KeyError
+Python|easy|set.intersection|{1, 2, 3} & {2, 3, 4}|{2, 3}|{1, 4}|{1, 2, 3, 4}|{1, 2}
+Python|easy|pathlib.suffix|from pathlib import PurePosixPath\nPurePosixPath("/tmp/report.csv").suffix|".csv"|"csv"|"/tmp"|"report"
+Python|easy|json.loads|import json\njson.loads('{"active": true}')["active"]|True|"true"|1|None
+Python|easy|str.partition|"a:b:c".partition(":")|('a', ':', 'b:c')|('a', 'b', 'c')|('a:b', ':', 'c')|('a', 'b:c')
+Python|easy|datetime.weekday|from datetime import date\ndate(2024, 1, 1).weekday()|0|1|6|7
+Python|easy|enumerate|list(enumerate(["a","b"], start=1))|[(1, 'a'), (2, 'b')]|[(0, 'a'), (1, 'b')]|['a', 'b']|[(1, 2), ('a', 'b')]
+Python|medium|collections.Counter|from collections import Counter\nCounter("banana")["a"]|3|2|1|6
+Python|medium|collections.deque|from collections import deque\nd = deque([1,2,3])\nd.rotate(1)\nlist(d)|[3, 1, 2]|[2, 3, 1]|[1, 2, 3]|[3, 2, 1]
+Python|medium|itertools.islice|from itertools import islice\nlist(islice(range(10), 2, 8, 3))|[2, 5]|[2, 5, 8]|[3, 6]|[2, 3, 4, 5, 6, 7]
+Python|medium|re.findall|import re\nre.findall(r"\d+", "v12 x7")|['12', '7']|['1','2','7']|[12, 7]|['v12', 'x7']
+Python|medium|decimal.exact|from decimal import Decimal\nstr(Decimal("0.1") + Decimal("0.2"))|"0.3"|"0.30000000000000004"|"0.12"|"0.02"
+Python|medium|statistics.median|import statistics\nstatistics.median([9, 1, 4, 2])|3.0|4|2|9
+Python|medium|urllib.parse|from urllib.parse import urlparse\nurlparse("https://example.com:8443/a").port|8443|443|"8443"|None
+Python|medium|csv.reader|import csv\nlist(csv.reader(['"a,b",c']))|[['a,b', 'c']]|[['a','b','c']]|['a,b,c']|[['"a','b"','c']]
+Python|medium|ipaddress.network|import ipaddress\nipaddress.ip_network("192.0.2.0/26").num_addresses|64|62|26|256
+Python|medium|bisect.left|import bisect\nbisect.bisect_left([1,3,3,5],3)|1|2|3|0
+Python|medium|heapq.smallest|import heapq\nheapq.nsmallest(2,[8,2,5,1])|[1, 2]|[8, 5]|[2, 1]|[1, 2, 5, 8]
+Python|hard|functools.partial|from functools import partial\ndef f(a,b,c): return a*100+b*10+c\ng=partial(f, 2, c=4)\ng(7)|274|247|724|TypeError
+Python|hard|contextlib.suppress|from contextlib import suppress\nx = 0\nwith suppress(ValueError):\n    int("bad")\n    x = 1\nx|0|1|None|ValueError
+Python|hard|itertools.groupby|from itertools import groupby\n[(k,len(list(g))) for k,g in groupby("aabba")]|[('a', 2), ('b', 2), ('a', 1)]|[('a', 3), ('b', 2)]|[('a', 1), ('b', 1)]|[('a', 2), ('b', 2)]
+Python|hard|dataclasses.replace|from dataclasses import dataclass, replace\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\np=Point(1,2)\nq=replace(p,y=8)\n(p.y,q.y)|(2, 8)|(8, 8)|(2, 2)|FrozenInstanceError
+Python|hard|sqlite3.transactions|import sqlite3\nc=sqlite3.connect(":memory:")\nc.execute("CREATE TABLE t(x)")\nc.commit()\nc.execute("INSERT INTO t VALUES (5)")\nc.rollback()\nc.execute("SELECT COUNT(*) FROM t").fetchone()[0]|0|1|5|None
+Python|hard|asyncio.gather|import asyncio\nasync def f(n): return n*2\nasync def main(): return await asyncio.gather(f(4),f(1))\nasyncio.run(main())|[8, 2]|[2, 8]|(8, 2)|None
+Python|hard|copy.deepcopy|from copy import deepcopy\na=[[1]]\nb=deepcopy(a)\nb[0].append(2)\na|[[1]]|[[1, 2]]|[1, 2]|[]
+Python|hard|decimal.rounding|from decimal import Decimal, ROUND_HALF_EVEN\nstr(Decimal("2.5").quantize(Decimal("1"), rounding=ROUND_HALF_EVEN))|"2"|"3"|"2.5"|"2.0"
+Python|hard|enum.alias|from enum import Enum\nclass Status(Enum):\n    OK=1\n    SUCCESS=1\nlen(list(Status))|1|2|0|TypeError
+Python|hard|weakref.lifetime|import weakref\ndef make():\n    class Box: pass\n    obj=Box()\n    return weakref.ref(obj)\nr=make()\n# CPython, no other references\nr() is None|True|False|ReferenceError|TypeError
+JavaScript|easy|Array.includes|[1,2,3].includes(2)|true|false|2|1
+JavaScript|easy|String.padStart|"7".padStart(3,"0")|"007"|"700"|"07"|"777"
+JavaScript|easy|JSON.parse|JSON.parse('{"ok":true}').ok|true|"true"|undefined|null
+JavaScript|medium|Object.entries|Object.entries({a:1,b:2})|[["a",1],["b",2]]|["a","b"]|[1,2]|{a:1,b:2}
+JavaScript|medium|Array.flatMap|[1,2].flatMap(x=>[x,x*2])|[1,2,2,4]|[[1,2],[2,4]]|[2,4]|[1,2]
+JavaScript|medium|Map.keys|Array.from(new Map([["a",1],["b",2]]).keys())|["a","b"]|[1,2]|[["a",1],["b",2]]|undefined
+JavaScript|medium|URL.searchParams|new URL("https://example.com/?x=7").searchParams.get("x")|"7"|7|null|"?x=7"
+JavaScript|hard|Promise.allSettled|// Inside an async function\n(await Promise.allSettled([Promise.resolve(1),Promise.reject("x")])).map(r=>r.status)|["fulfilled","rejected"]|["rejected","fulfilled"]|[1,"x"]|throws "x"
+JavaScript|hard|Object.freeze.shallow|const a=Object.freeze({nested:{x:1}});\na.nested.x=3;\na.nested.x|3|1|undefined|TypeError
+JavaScript|hard|Reflect.has|Reflect.has(Object.create({x:1}),"x")|true|false|1|undefined
+C|easy|strlen|#include <string.h>\nstrlen("abc")|3|4|2|0
+C|easy|abs|#include <stdlib.h>\nabs(-12)|12|-12|0|1
+C|easy|toupper|#include <ctype.h>\ntoupper('a') == 'A'|1|0|65|97
+C|medium|strtol|#include <stdlib.h>\nstrtol("ff", NULL, 16)|255|16|0|256
+C|medium|strchr|#include <string.h>\nconst char *s="a:b:c";\nstrchr(s, ':') - s|1|3|0|4
+C|medium|snprintf|#include <stdio.h>\nchar b[4];\nsnprintf(b,sizeof b,"%s","abcdef")|6|3|4|-1
+C|medium|memmove|#include <string.h>\nchar s[]="abcd";\nmemmove(s+1,s,3);\ns // as a C string|"aabc"|"abcd"|"bcdd"|"aaab"
+C|hard|qsort.comparator|#include <stdlib.h>\n#include <limits.h>\nint x=INT_MIN, y=INT_MAX;\n(x > y) - (x < y)|-1|0|1|INT_MIN
+C|hard|strtok|#include <string.h>\nchar s[]="a::b";\nstrtok(s,":");\nstrtok(NULL,":") // string|"b"|""|":"|NULL
+C|hard|unsigned.wrap|#include <limits.h>\nunsigned x=UINT_MAX;\nx+1u|0|1|UINT_MAX|undefined behavior
+C|hard|calloc.zero|#include <stdlib.h>\nint *p=calloc(4,sizeof *p); // allocation succeeds\np[3]|0|1|4|indeterminate
+C++|easy|std.vector.size|std::vector<int> a{1,2,3};\na.size()|3|2|4|0
+C++|easy|std.string.substr|std::string("hello").substr(1,3)|"ell"|"hel"|"ello"|"el"
+C++|easy|std.max|std::max(4,7)|7|4|11|3
+C++|medium|std.accumulate|std::vector<int> a{1,2,3};\nstd::accumulate(a.begin(),a.end(),10)|16|6|10|60
+C++|medium|std.map.count|std::map<int,int> m{{2,7}};\nm.count(2)|1|7|2|0
+C++|medium|std.optional.value_or|std::optional<int>{}.value_or(9)|9|0|nullptr|throws
+C++|medium|std.unique|std::vector<int> a{1,1,2,2,3};\nstd::unique(a.begin(),a.end()) - a.begin()|3|5|2|0
+C++|hard|std.shared_ptr|auto a=std::make_shared<int>(7);\nauto b=a;\na.use_count()|2|1|0|7
+C++|hard|std.variant|std::variant<int,std::string> v=std::string("x");\nv.index()|1|0|2|-1
+C++|hard|std.lower_bound|std::vector<int> a{1,3,3,7};\nstd::lower_bound(a.begin(),a.end(),3)-a.begin()|1|2|3|0
+C++|hard|std.weak_ptr|std::weak_ptr<int> w;\n{ auto p=std::make_shared<int>(5); w=p; }\nw.expired()|true|false|5|nullptr
+Rust|easy|Option.unwrap_or|None::<i32>.unwrap_or(7)|7|0|None|panic
+Rust|easy|str.chars|"éa".chars().count()|2|3|1|4
+Rust|easy|Vec.pop|let mut v=vec![1,2,3];\nv.pop()|Some(3)|Some(1)|3|None
+Rust|medium|Iterator.filter|(1..6).filter(:PIPE:x:PIPE: x%2==0).collect::<Vec<_>>()|[2,4]|[2,4,6]|[1,3,5]|[1,2,3,4,5]
+Rust|medium|Result.map|Ok::<i32, &str>(3).map(:PIPE:x:PIPE: x*2)|Ok(6)|6|Ok(3)|Err("6")
+Rust|medium|HashMap.entry|let mut m=std::collections::HashMap::new();\n*m.entry("a").or_insert(0)+=1;\nm["a"]|1|0|None|panic
+Rust|hard|Iterator.scan|[1,2,3].iter().scan(0, :PIPE:s,x:PIPE: { *s+=*x; Some(*s) }).collect::<Vec<_>>()|[1,3,6]|[1,2,3]|[6]|[0,1,3]
+Rust|hard|Rc.strong_count|let a=std::rc::Rc::new(5);\nlet b=std::rc::Rc::clone(&a);\nstd::rc::Rc::strong_count(&a)|2|1|5|0
+Rust|hard|Cell.replace|let c=std::cell::Cell::new(4);\nlet old=c.replace(9);\n(old,c.get())|(4,9)|(9,9)|(4,4)|(9,4)
+TypeScript|easy|String.trim|" x ".trim()|"x"|" x"|"x "|""
+TypeScript|easy|Number.isInteger|Number.isInteger(2.5)|false|true|2|2.5
+TypeScript|easy|optional.chaining|const x: {a?:number}={};\nx.a ?? 9|9|undefined|null|0
+TypeScript|medium|generic.identity|function id<T>(x:T):T{return x;}\nid<string>("abc").length|3|0|"abc"|undefined
+TypeScript|medium|Array.type.guard|const x: (string:PIPE:number)[]=[1,"a",2];\nx.filter((v):v is number=>typeof v==="number")|[1,2]|["a"]|[1,"a",2]|[]
+TypeScript|medium|Record.lookup|const counts:Record<string,number>={a:2};\ncounts["a"]|2|"2"|undefined|1
+TypeScript|hard|discriminated.union|type R={ok:true;value:number}:PIPE:{ok:false;error:string};\nfunction f(r:R){return r.ok?r.value:r.error.length;}\nf({ok:false,error:"bad"})|3|"bad"|undefined|0
+TypeScript|hard|keyof.generic|function get<T,K extends keyof T>(o:T,k:K){return o[k];}\nget({a:3,b:"x"},"b").toUpperCase()|"X"|"x"|3|undefined
+TypeScript|hard|mapped.readonly|type R={readonly [K in "a":PIPE:"b"]:number};\nconst x:R={a:1,b:2};\nObject.keys(x).length|2|1|0|3
+Java|easy|String.substring|"hello".substring(1,3)|"el"|"ell"|"he"|"llo"
+Java|easy|Math.floor|Math.floor(2.9)|2.0|3.0|2.9|0.0
+Java|easy|List.of|java.util.List.of("a","b").size()|2|1|0|3
+Java|medium|Optional.orElse|java.util.Optional.<Integer>empty().orElse(8)|8|0|null|throws
+Java|medium|StringBuilder.reverse|new StringBuilder("abc").reverse().toString()|"cba"|"abc"|"bca"|"cab"
+Java|medium|LocalDate.plusDays|java.time.LocalDate.of(2024,2,28).plusDays(1).toString()|"2024-02-29"|"2024-03-01"|"2024-02-28"|"2024-02-30"
+Java|hard|Stream.distinct|java.util.stream.Stream.of(1,1,3,2).distinct().count()|3|4|2|1
+Java|hard|Comparator.thenComparing|var a=java.util.stream.Stream.of("bb","a","aa").sorted(java.util.Comparator.comparingInt(String::length).thenComparing(java.util.Comparator.naturalOrder())).toList();\na|[a, aa, bb]|[a, bb, aa]|[aa, a, bb]|[bb, aa, a]
+Java|hard|BigDecimal.compareTo|new java.math.BigDecimal("1.0").compareTo(new java.math.BigDecimal("1.00"))|0|1|-1|false
+C#|easy|String.Contains|"hello".Contains("ell")|true|false|1|3
+C#|easy|Math.Abs|Math.Abs(-9)|9|-9|0|1
+C#|easy|Array.IndexOf|Array.IndexOf(new[]{4,8,9},8)|1|2|8|-1
+C#|medium|LINQ.Any|new[]{1,3,4}.Any(x=>x%2==0)|true|false|4|1
+C#|medium|Dictionary.TryGetValue|var d=new Dictionary<string,int>{{"a",5}};\nd.TryGetValue("b",out int n);\nn|0|5|-1|null
+C#|medium|TimeSpan.TotalMinutes|TimeSpan.FromHours(1.5).TotalMinutes|90|60|1.5|30
+C#|hard|LINQ.GroupBy|new[]{1,2,3,4,5}.GroupBy(x=>x%2).Select(g=>g.Count()).ToArray()|[3,2]|[2,3]|[5]|[1,2]
+C#|hard|LINQ.deferred|var a=new List<int>{1,2};\nvar q=a.Where(x=>x>1);\na.Add(3);\nq.Count()|2|1|3|0
+C#|hard|Nullable.GetValueOrDefault|int? x=null;\nx.GetValueOrDefault(7)|7|0|null|throws
+Go|easy|strings.HasPrefix|strings.HasPrefix("golang","go")|true|false|2|0
+Go|easy|strconv.Itoa|strconv.Itoa(42)|"42"|42|"* "|0
+Go|easy|len.bytes|len("é")|2|1|3|0
+Go|medium|strings.SplitN|strings.SplitN("a:b:c",":",2)|["a","b:c"]|["a","b","c"]|["a:b","c"]|["a:b:c"]
+Go|medium|time.Duration|time.Duration(90)*time.Second/time.Minute|1|1.5|90|0
+Go|medium|sort.SearchInts|sort.SearchInts([]int{1,3,5},4)|2|1|3|-1
+Go|hard|bytes.Buffer|var b bytes.Buffer\nb.WriteString("ab")\nb.ReadByte()\nb.String()|"b"|"ab"|"a"|""
+Go|hard|defer.arguments|func f() (x int) { defer func(v int){x+=v}(2); x=5; return }\nf()|7|5|2|0
+Go|hard|errors.Is|e:=errors.New("x")\nw:=fmt.Errorf("wrapped: %w",e)\nerrors.Is(w,e)|true|false|nil|"x"
+Swift|easy|String.hasPrefix|"swift".hasPrefix("sw")|true|false|2|0
+Swift|easy|Array.first|[4,7].first ?? 0|4|7|0|nil
+Swift|easy|Set.contains|Set([1,2,2]).contains(2)|true|false|2|3
+Swift|medium|compactMap|["1","x","3"].compactMap { Int($0) }|[1,3]|[1,nil,3]|["1","3"]|[]
+Swift|medium|Dictionary.default|let m=["a":2]\nm["b", default: 9]|9|nil|2|0
+Swift|medium|Array.reduce|[1,2,3].reduce(10,+)|16|6|10|60
+Swift|hard|zip.sequence|Array(zip([1,2,3],["a","b"])).count|2|3|5|6
+Swift|hard|lazy.filter|[1,2,3,4].lazy.filter{$0%2==0}.first ?? 0|2|4|0|nil
+Swift|hard|Set.symmetricDifference|Set([1,2]).symmetricDifference(Set([2,3]))|{1,3}|{2}|{1,2,3}|{}
+Kotlin|easy|String.take|"hello".take(2)|"he"|"el"|"llo"|"hello"
+Kotlin|easy|listOf.size|listOf(1,2,3).size|3|2|0|4
+Kotlin|easy|nullable.elvis|val s:String?=null\ns?.length ?: 0|0|null|1|exception
+Kotlin|medium|mapNotNull|listOf("1","x","3").mapNotNull{it.toIntOrNull()}|[1,3]|[1,null,3]|["1","3"]|[]
+Kotlin|medium|associateWith|listOf("a","bb").associateWith{it.length} |{a=1, bb=2}|{1=a, 2=bb}|[1,2]|{a=2, bb=1}
+Kotlin|medium|chunked|(1..5).chunked(2)|[[1,2],[3,4],[5]]|[[1,2],[3,4]]|[[1,2,3],[4,5]]|[2,2,1]
+Kotlin|hard|Sequence.take|generateSequence(1){it*2}.take(4).toList()|[1,2,4,8]|[2,4,8,16]|[1,2,3,4]|[1,2,4]
+Kotlin|hard|groupingBy.eachCount|listOf("a","b","a").groupingBy{it}.eachCount()|{a=2, b=1}|{a=1, b=1}|[2,1]|{a=1,b=2}
+Kotlin|hard|foldRight|listOf("a","b","c").foldRight("") {x,acc -> acc+x}|"cba"|"abc"|"bac"|""
+PHP|easy|strlen|strlen("hello")|5|4|6|0
+PHP|easy|array_key_exists|array_key_exists("x", ["x"=>null])|true|false|null|0
+PHP|easy|str_contains|str_contains("hello","ell")|true|false|1|3
+PHP|medium|array_column|array_column([["id"=>5],["id"=>8]],"id")|[5,8]|["id","id"]|[0,1]|[]
+PHP|medium|json_decode|json_decode('{"a":3}',true)["a"]|3|"3"|null|false
+PHP|medium|array_reduce|array_reduce([1,2,3],fn($a,$b)=>$a+$b,10)|16|6|10|60
+PHP|hard|array_replace|array_replace(["a"=>1,"b"=>2],["b"=>7])|["a"=>1,"b"=>7]|["b"=>7]|["a"=>1,"b"=>2]|[1,2,7]
+PHP|hard|array_unique|count(array_unique([1,1,2,3,3]))|3|5|2|0
+PHP|hard|DateTimeImmutable.modify|(new DateTimeImmutable("2024-02-28"))->modify("+1 day")->format("Y-m-d")|"2024-02-29"|"2024-03-01"|"2024-02-28"|"2024-02-30"
+Ruby|easy|String.reverse|"abc".reverse|"cba"|"abc"|"bca"|"cab"
+Ruby|easy|Array.fetch|[1,2].fetch(5,9)|9|nil|5|IndexError
+Ruby|easy|Hash.key?|{a:1}.key?(:a)|true|false|1|nil
+Ruby|medium|Enumerable.tally|%w[a b a].tally|{"a"=>2,"b"=>1}|{"a"=>1,"b"=>1}|[2,1]|["a","b"]
+Ruby|medium|Enumerable.each_slice|(1..5).each_slice(2).to_a|[[1,2],[3,4],[5]]|[[1,2],[3,4]]|[2,2,1]|[[1,2,3],[4,5]]
+Ruby|medium|String.scan|"v12 x7".scan(/\d+/)|["12","7"]|[12,7]|["1","2","7"]|["v12","x7"]
+Ruby|hard|Hash.default_proc|h=Hash.new{:PIPE:h,k:PIPE: h[k]=[]}\nh[:a] << 1\nh[:b]|[]|[1]|nil|KeyError
+Ruby|hard|Enumerator.lazy|(1..Float::INFINITY).lazy.select(&:even?).take(3).force|[2,4,6]|[0,2,4]|[1,2,3]|[2,4]
+Ruby|hard|Enumerable.chunk|[1,1,2,1].chunk(&:itself).to_a|[[1,[1,1]],[2,[2]],[1,[1]]]|[[1,[1,1,1]],[2,[2]]]|[1,2,1]|[[1,2],[2,1]]
+Dart|easy|String.substring|'hello'.substring(1,3)|'el'|'ell'|'he'|'llo'
+Dart|easy|List.contains|[1,2,3].contains(2)|true|false|1|2
+Dart|easy|int.tryParse|int.tryParse('x')|null|0|'x'|FormatException
+Dart|medium|Iterable.where|[1,2,3,4].where((x)=>x.isEven).toList()|[2,4]|[1,3]|[1,2,3,4]|[]
+Dart|medium|Map.putIfAbsent|var m={'a':2};\nm.putIfAbsent('a',()=>9)|2|9|null|0
+Dart|medium|Duration.inMinutes|Duration(seconds: 125).inMinutes|2|2.0833|125|3
+Dart|hard|Future.wait|await Future.wait([Future.value(4),Future.value(1)])|[4,1]|[1,4]|4|1
+Dart|hard|Iterable.expand|[1,2].expand((x)=>[x,x+1]).toList()|[1,2,2,3]|[[1,2],[2,3]]|[2,3]|[1,2]
+Dart|hard|Set.difference|{1,2,3}.difference({2,4})|{1,3}|{2}|{1,3,4}|{1,2,3,4}
+Lua|easy|string.upper|string.upper("ab")|"AB"|"ab"|"Ab"|"aB"
+Lua|easy|math.floor|math.floor(2.9)|2|3|2.9|0
+Lua|easy|table.concat|table.concat({"a","b"},":")|"a:b"|"ab"|"a,b"|":ab"
+Lua|medium|string.match|string.match("v12","%d+")|"12"|12|"v"|nil
+Lua|medium|table.remove|local a={1,2,3}\ntable.remove(a,1)|1|2|3|nil
+Lua|medium|string.gsub|string.gsub("a-b-a","a","x") -- first return value|"x-b-x"|"a-b-x"|"x-b-a"|2
+Lua|hard|metatable.index|local t=setmetatable({}, {__index={x=7}})\nt.x|7|nil|0|error
+Lua|hard|pcall|local ok=pcall(function() error("x") end)\nok|false|true|nil|"x"
+Lua|hard|table.pack|table.pack(1,nil,3).n|3|2|1|nil
+R|easy|seq|seq(2,8,by=3)|2, 5, 8|2, 3, 4|2, 5|3, 6
+R|easy|nchar|nchar("abc")|3|2|4|1
+R|easy|is.na|is.na(NA)|TRUE|FALSE|NA|0
+R|medium|mean.na.rm|mean(c(2,NA,6),na.rm=TRUE)|4|NA|8|2
+R|medium|which|which(c(FALSE,TRUE,TRUE))|2, 3|1, 2|TRUE, TRUE|0, 1, 1
+R|medium|paste.collapse|paste(c("a","b","c"),collapse="-")|"a-b-c"|"abc"|"a b c"|c("a","b","c")
+R|hard|tapply|tapply(c(1,2,3),c("a","b","a"),sum)|a=4, b=2|a=1,b=2|a=2,b=1|6
+R|hard|match|match(c("b","x"),c("a","b","c"))|2, NA|1, NA|2, 0|TRUE,FALSE
+R|hard|sapply|sapply(list(1:3,1:2),length)|3, 2|2, 3|5|1, 1
+Scala|easy|Option.getOrElse|None.getOrElse(9)|9|None|null|0
+Scala|easy|List.headOption|List(4,7).headOption|Some(4)|4|Some(7)|None
+Scala|easy|String.take|"hello".take(2)|"he"|"el"|"llo"|"hello"
+Scala|medium|List.partition|List(1,2,3,4).partition(_ % 2 == 0)|(List(2,4),List(1,3))|(List(1,3),List(2,4))|List(2,4)|List(1,2,3,4)
+Scala|medium|Map.get|Map("x" -> 5).get("y")|None|0|null|Some(5)
+Scala|medium|List.sliding|List(1,2,3).sliding(2).toList|List(List(1,2),List(2,3))|List(List(1,2),List(3))|List(1,2,3)|List(List(2,3))
+Scala|hard|Try.toOption|scala.util.Try("x".toInt).toOption|None|Some(0)|Some("x")|throws
+Scala|hard|foldLeft|List("a","b","c").foldLeft("")((acc,x)=>x+acc)|"cba"|"abc"|"bac"|""
+Scala|hard|Either.map|Right(4).map(_*2)|Right(8)|Left(8)|8|Right(4)
+Perl|easy|length|length("abc")|3|2|4|0
+Perl|easy|uc|uc("hello")|"HELLO"|"Hello"|"hello"|"hELLO"
+Perl|easy|defined|defined(0) ? 1 : 0|1|0|undef|error
+Perl|medium|split|join(":", split(/,/, "a,b,c", 2))|"a:b,c"|"a:b:c"|"a,b,c"|"a,b:c"
+Perl|medium|grep|scalar grep { $_ % 2 == 0 } (1,2,3,4)|2|4|1|0
+Perl|medium|substr|substr("hello",1,3)|"ell"|"hel"|"ello"|"el"
+Perl|hard|map.scalar|my @a=map { ($_,$_+1) } (1,3);\nscalar @a|4|2|3|6
+Perl|hard|hash.exists|my %h=(x=>undef);\nexists $h{x} ? 1:0|1|0|undef|error
+Perl|hard|regex.capture|my $s="a12b";\n$s =~ /(\d+)/;\n$1|"12"|"a12b"|"1"|undef
+Bash|easy|parameter.length|s=abc; echo "${#s}"|3|2|4|0
+Bash|easy|basename|basename /tmp/report.txt|report.txt|/tmp|report|txt
+Bash|easy|printf.format|printf '%03d' 7|007|700|07|7
+Bash|medium|parameter.default|unset x; echo "${x:-fallback}"|fallback|x|empty line|error
+Bash|medium|array.length|a=(cat dog bird); echo "${#a[@]}"|3|2|cat|0
+Bash|medium|parameter.suffix|f=archive.tar.gz; echo "${f%.*}"|archive.tar|archive|gz|archive.tar.gz
+Bash|hard|pipefail|set -o pipefail; false :PIPE: true; echo $?|1|0|2|127
+Bash|hard|parameter.longest|f=a.b.c; echo "${f%%.*}"|a|a.b|c|b.c
+Bash|hard|read.fields|IFS=: read -r a b <<< 'x:y:z'; echo "$b"|y:z|y|z|x:y
+PowerShell|easy|String.Length|'abc'.Length|3|2|4|0
+PowerShell|easy|Math.Floor|[Math]::Floor(2.9)|2|3|2.9|0
+PowerShell|easy|Join|@('a','b') -join ':'|a:b|ab|a,b|:ab
+PowerShell|medium|Where-Object|@(1,2,3,4 :PIPE: Where-Object {$_ % 2 -eq 0}).Count|2|4|1|0
+PowerShell|medium|Hashtable.ContainsKey|@{a=1}.ContainsKey('a')|True|False|1|0
+PowerShell|medium|Select-Object|1,2,3,4 :PIPE: Select-Object -Last 2|3, 4|1, 2|2, 3|4
+PowerShell|hard|Group-Object|('a','b','a' :PIPE: Group-Object :PIPE: Where-Object Name -eq 'a').Group.Count|2|1|3|0
+PowerShell|hard|ConvertFrom-Json|('{"a":{"b":7}}' :PIPE: ConvertFrom-Json).a.b|7|0|null|{b:7}
+PowerShell|hard|Regex.Replace|[regex]::Replace('a12b34','\d+','X')|aXbX|aXb34|a12bX|XXXX
+Assembly|easy|x86.lea|mov eax, 4\nlea eax, [rax+rax*2] // final EAX|12|8|4|16
+Assembly|easy|x86.xor|mov eax, 7\nxor eax, eax // final EAX|0|7|14|1
+Assembly|easy|x86.shl|mov eax, 3\nshl eax, 2 // final EAX|12|6|9|1
+Assembly|medium|x86.movzx|mov eax, 255\nmovzx eax, al // final EAX|255|4294967295|0|127
+Assembly|medium|x86.sar|mov eax, -8\nsar eax, 1 // signed EAX|-4|-8|4|2147483644
+Assembly|medium|x86.cmov|mov eax, 5\nmov ecx, 9\ncmp eax, ecx\ncmovl eax, ecx // final EAX|9|5|0|14
+Assembly|hard|x86.adc|mov eax, 0xFFFFFFFF\nadd eax, 1\nadc eax, 0 // final EAX|1|0|4294967295|2
+Assembly|hard|x86.bswap|mov eax, 0x01020304\nbswap eax // final EAX (hex)|0x04030201|0x01020304|0x02010403|0x40302010
+Assembly|hard|x86.popcnt|mov eax, 0b101101\npopcnt eax, eax // final EAX|4|3|5|45
+SQL|easy|SQLite.length|SELECT length('abc');|3|2|4|0
+SQL|easy|SQLite.coalesce|SELECT coalesce(NULL,7,9);|7|9|NULL|0
+SQL|easy|SQLite.upper|SELECT upper('abc');|ABC|abc|Abc|NULL
+SQL|medium|SQLite.nullif|SELECT nullif(4,4);|NULL|4|0|1
+SQL|medium|SQLite.substr|SELECT substr('hello',2,3);|ell|hel|ello|el
+SQL|medium|SQLite.count.null|WITH t(x) AS (VALUES (1),(NULL),(3)) SELECT count(x) FROM t;|2|3|1|0
+SQL|hard|SQLite.window.rank|WITH t(x) AS (VALUES(1),(1),(3)) SELECT rank() OVER (ORDER BY x) FROM t ORDER BY x;|1, 1, 3|1, 1, 2|1, 2, 3|1, 2, 2
+SQL|hard|SQLite.except|SELECT 1 UNION SELECT 2 EXCEPT SELECT 1;|2|1|1, 2|no rows
+SQL|hard|SQLite.recursive.cte|WITH RECURSIVE t(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM t WHERE x<4) SELECT sum(x) FROM t;|10|6|4|15
+HTML|easy|input.default|<input type="text" value="Alex">  <!-- initial displayed value -->|Alex|text|value|empty
+HTML|easy|img.alt|<img src="missing.png" alt="Map">  <!-- alternative text -->|Map|missing.png|img|empty
+HTML|easy|details.open|<details open><summary>Info</summary>Content</details>  <!-- initially visible body content, excluding summary -->|Content|Info|empty|open
+HTML|medium|select.selected|<select><option>A</option><option selected>B</option></select> <!-- initial selected text -->|B|A|both|none
+HTML|medium|input.disabled|<form><input name="a" value="1" disabled><input name="b" value="2"></form> <!-- successful form fields -->|b=2|a=1&b=2|a=1|none
+HTML|medium|button.default|<form><button>Save</button></form> <!-- default button type -->|submit|button|reset|none
+HTML|hard|picture.source|<picture><source media="(min-width: 800px)" srcset="wide.jpg"><img src="small.jpg"></picture> <!-- viewport: 1000px, supported JPEG -->|wide.jpg|small.jpg|both images|no image
+HTML|hard|ol.reversed|<ol reversed><li>A</li><li>B</li><li>C</li></ol> <!-- list markers -->|3, 2, 1|1, 2, 3|0, 1, 2|3, 4, 5
+HTML|hard|form.association|<form id="f"></form><input form="f" name="q" value="x"> <!-- form f submission data -->|q=x|empty|f=x|q=f
+CSS|easy|css.color|p { color: red; } /* paragraph text color */|red|blue|transparent|black
+CSS|easy|css.margin|div { margin: 4px 8px; } /* margin-left */|8px|4px|12px|0px
+CSS|easy|css.border.radius|div { border-radius: 10px; } /* top-left radius */|10px|0px|5px|20px
+CSS|medium|css.box.sizing|div { box-sizing: content-box; width: 100px; padding: 10px; border: 2px solid; } /* border-box width */|124px|100px|120px|112px
+CSS|medium|css.specificity|#x { color: red; } .a { color: blue; } /* <p id="x" class="a"> color */|red|blue|black|transparent
+CSS|medium|css.grid.repeat|div { display:grid; grid-template-columns:repeat(3, 1fr); } /* explicit columns */|3|1|2|0
+CSS|hard|css.flex.grow|/* 300px flex container; two items, basis 0, min-width 0, grow 1 and 2; no gaps */ /* second item's width */|200px|100px|150px|300px
+CSS|hard|css.clamp|div { width:clamp(100px, 50vw, 300px); } /* viewport 800px; used width */|300px|400px|100px|800px
+CSS|hard|css.custom.property|:root{--c:red} p{--c:blue;color:var(--c)} /* paragraph color */|blue|red|black|transparent
+Haskell|easy|length|length [1,2,3]|3|2|4|0
+Haskell|easy|take|take 2 "hello"|"he"|"el"|"llo"|"hello"
+Haskell|easy|Maybe.default|maybe 9 id Nothing|9|Nothing|0|error
+Haskell|medium|zipWith|zipWith (+) [1,2,3] [4,5]|[5,7]|[5,7,3]|[1,2,3,4,5]|[4,10]
+Haskell|medium|scanl|scanl (+) 0 [1,2,3]|[0,1,3,6]|[1,3,6]|[6]|[0,1,2,3]
+Haskell|medium|Data.List.nub|import Data.List (nub)\nnub [1,2,1,3]|[1,2,3]|[1,3]|[2,3]|[1,2,1,3]
+Haskell|hard|foldr|foldr (-) 0 [1,2,3]|2|-6|0|6
+Haskell|hard|Data.Maybe.mapMaybe|import Data.Maybe (mapMaybe)\nmapMaybe id [Just 2,Nothing,Just 4]|[2,4]|[Just 2,Just 4]|[2,0,4]|[]
+Haskell|hard|iterate.lazy|take 4 (iterate (*2) 1)|[1,2,4,8]|[2,4,8,16]|[1,2,3,4]|[1,2,4]
+Elixir|easy|String.upcase|String.upcase("abc")|"ABC"|"abc"|"Abc"|"aBC"
+Elixir|easy|Enum.count|Enum.count([1,2,3])|3|2|4|0
+Elixir|easy|Map.get|Map.get(%{a: 1}, :b, 9)|9|nil|1|0
+Elixir|medium|Enum.chunk_every|Enum.chunk_every(1..5,2)|[[1,2],[3,4],[5]]|[[1,2],[3,4]]|[2,2,1]|[[1,2,3],[4,5]]
+Elixir|medium|String.split|String.split("a:b:c",":", parts: 2)|["a","b:c"]|["a","b","c"]|["a:b","c"]|["a:b:c"]
+Elixir|medium|Map.update|Map.update(%{a: 3}, :a, 0, &(&1+1))|%{a: 4}|%{a: 0}|%{a: 3}|4
+Elixir|hard|Stream.iterate|Stream.iterate(1,&(&1*2)) :PIPE:> Enum.take(4)|[1,2,4,8]|[2,4,8,16]|[1,2,3,4]|[1,2,4]
+Elixir|hard|Enum.reduce_while|Enum.reduce_while([1,2,9,3],0,fn x,a -> if x>5, do: {:halt,a}, else: {:cont,a+x} end)|3|12|15|1
+Elixir|hard|Enum.frequencies|Enum.frequencies([:a,:b,:a])|%{a: 2,b: 1}|%{a: 1,b: 1}|[2,1]|%{a: 1,b: 2}
+Zig|easy|array.len|const x = [_]u8{1,2,3};\nx.len|3|2|4|0
+Zig|easy|@min|@min(4,7)|4|7|11|3
+Zig|easy|optional.orelse|const x: ?u32 = null;\nx orelse 9|9|null|0|error
+Zig|medium|@popCount|@popCount(@as(u8, 0b101101))|4|3|5|45
+Zig|medium|std.mem.eql|std.mem.eql(u8,"abc","abc")|true|false|3|0
+Zig|medium|@divTrunc|@divTrunc(@as(i32,-7),3)|-2|-3|2|3
+Zig|hard|@addWithOverflow|@addWithOverflow(@as(u8,255),1)|{0,1}|{256,0}|{255,1}|{0,0}
+Zig|hard|@bitReverse|@bitReverse(@as(u8,0b00000011))|192|3|96|128
+Zig|hard|std.mem.indexOf|std.mem.indexOf(u8,"abcabc","bc")|1|2|4|null
+Solidity|easy|bytes.length|bytes("abc").length|3|2|4|0
+Solidity|easy|addmod|addmod(5,7,4)|0|12|3|1
+Solidity|easy|mulmod|mulmod(5,7,6)|5|35|6|0
+Solidity|medium|keccak.deterministic|keccak256(bytes("a")) == keccak256(bytes("a"))|true|false|0|1
+Solidity|medium|uint8.max|type(uint8).max|255|256|127|128
+Solidity|medium|abi.encode.size|abi.encode(uint256(1),uint256(2)).length|64|2|32|128
+Solidity|hard|abi.encodePacked.size|abi.encodePacked(uint16(1),uint8(2)).length|3|64|32|2
+Solidity|hard|unchecked.wrap|uint8 x=255; unchecked { x+=1; }\nx|0|256|255|reverts
+Solidity|hard|signed.division|int256 x=-7;\nx / 3|-2|-3|2|3
+Julia|easy|length|length([1,2,3])|3|2|4|0
+Julia|easy|uppercase|uppercase("abc")|"ABC"|"abc"|"Abc"|"aBc"
+Julia|easy|first|first([8,9])|8|9|0|1
+Julia|medium|findall|findall(iseven,[1,2,4,5])|[2,3]|[2,4]|[1,4]|[3,4]
+Julia|medium|get.default|get(Dict("a"=>1),"b",9)|9|1|nothing|0
+Julia|medium|cumsum|cumsum([1,2,3])|[1,3,6]|[1,2,3]|[0,1,3,6]|[6]
+Julia|hard|reshape.columnmajor|reshape([1,2,3,4],2,2)[1,2]|3|2|1|4
+Julia|hard|LinearAlgebra.tr|using LinearAlgebra\ntr([1 2; 3 4])|5|10|4|6
+Julia|hard|broadcast|[1,2,3] .^ 2 .+ 1|[2,5,10]|[1,4,9]|[3,5,7]|[2,4,6]
+MATLAB|easy|numel|numel([1 2; 3 4])|4|2|1|8
+MATLAB|easy|length|length([1 2 3])|3|2|4|0
+MATLAB|easy|upper|upper('abc')|'ABC'|'abc'|'Abc'|'aBc'
+MATLAB|medium|diag|diag([1 2; 3 4])|[1;4]|[1;3]|[2;3]|[1,4]
+MATLAB|medium|find|find([0 1 0 1])|[2 4]|[1 3]|[0 1]|[1 2]
+MATLAB|medium|sum.dimension|sum([1 2;3 4],2)|[3;7]|[4 6]|10|[4;6]
+MATLAB|hard|reshape.columnmajor|reshape(1:4,2,2)|[1 3;2 4]|[1 2;3 4]|[1 4;2 3]|[1 2 3 4]
+MATLAB|hard|bsxfun|bsxfun(@plus,[1;2],[10 20])|[11 21;12 22]|[11 22]|[11 12;21 22]|[11 21]
+MATLAB|hard|accumarray|accumarray([1;2;1],[2;3;4])|[6;3]|[2;3;4]|[3;6]|[9]

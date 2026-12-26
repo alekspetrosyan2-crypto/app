@@ -1,0 +1,38 @@
+# Staging example: replace domain and certificate paths before enabling.
+# Include in nginx's http context (e.g. sites-enabled).
+limit_req_zone $binary_remote_addr zone=codeandos_auth:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=codeandos_api:10m rate=30r/m;
+limit_conn_zone $binary_remote_addr zone=codeandos_conn:10m;
+server {
+    listen 80;
+    server_name learn.example.com;
+    return 301 https://learn.example.com$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name learn.example.com;
+    ssl_certificate /etc/letsencrypt/live/learn.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/learn.example.com/privkey.pem;
+    client_max_body_size 2m;
+    limit_conn codeandos_conn 12;
+    limit_req_status 429;
+    location ~ ^/api/auth/(login|register)$ {
+        limit_req zone=codeandos_auth burst=5 nodelay;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location /api/ {
+        limit_req zone=codeandos_api burst=20 nodelay;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_read_timeout 120s;
+        proxy_pass http://127.0.0.1:8000;
+    }
+    location / {
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_read_timeout 120s;
+        proxy_pass http://127.0.0.1:8000;
+    }
+}

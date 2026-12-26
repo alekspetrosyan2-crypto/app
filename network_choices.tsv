@@ -1,0 +1,36 @@
+q-auto2-ansible-05|DevOps|medium|when|register|delegate_to|notify
+q-auto2-ansible-06|DevOps|medium|A reusable structure for tasks, handlers, vars and other automation content|A privileged operating system account|An inventory host group only|An SSH transport protocol
+q-auto2-ansible-07|DevOps|easy|A community hub for sharing roles and collections|A YAML syntax validator|A Git merge strategy|An SSH key manager
+q-auto2-terraform-04|Terraform|easy|terraform plan|terraform apply|terraform init|terraform output
+q-auto2-terraform-05|Terraform|hard|State kept in a shared backend for collaboration and appropriate locking|A remote shell session into each resource|A copy of provider binaries|A list of every available provider
+q-auto2-textfsm-01|DevOps|medium|Parsing semi-structured text output into structured records|Encrypting secrets at rest|Building container layers|Scheduling Kubernetes Pods
+q-auto2-openapi-01|DevOps|medium|A specification for describing HTTP APIs|A database replication protocol|An authentication token format|An operating system service manager
+q-auto2-batfish-01|Networking|hard|Batfish|Grafana|Prometheus|Ansible Vault
+q-auto2-compliance-01|DevOps|medium|Compare configurations to defined policies or standards|Compare CPU speed between nodes|Create a new DNS record|Rotate TLS certificates on every request
+q-auto2-nac-01|Networking|medium|Define and manage network configuration using versioned code|Store all packets in source control|Replace network routing protocols with JavaScript|Manually configure each switch without review
+q-auto2-git-04|Git|medium|Git cannot automatically reconcile competing edits|The remote is always offline|Every commit has the same hash|A new clone has no working tree
+q-cloud2-vpc-04|AWS|medium|A NAT gateway with appropriate routes|An internet gateway alone|An IAM role alone|A private hosted zone
+q-cloud2-sg-03|AWS|hard|Allow traffic matching the rule from network interfaces associated with the referenced group|Allow traffic from every public IP|Copy the referenced group's inbound rules|Remove all egress restrictions
+q-cloud2-lb-04|AWS|hard|Distribute traffic across registered targets in enabled Availability Zones|Copy object data across regions|Create new public IPs for each request|Resolve DNS only in the local zone
+q-cloud2-dns-02|AWS|medium|A Route 53 record that points to supported AWS resources or records|An encrypted IAM policy|An SSH host alias|A subnet mask stored in DNS
+q-cloud2-container-02|Kubernetes|medium|A plugin implementing the Container Network Interface specification|A scheduler extension for CPU limits|A storage driver for persistent volumes|A certificate signer
+q-cloud2-k8s-03|Kubernetes|hard|A resource specifying allowed ingress and egress traffic for selected Pods|A policy controlling container image tags only|A replica autoscaler|A storage class
+q-cloud2-k8s-04|Kubernetes|medium|LoadBalancer|ClusterIP|ExternalName|Headless ClusterIP
+q-cloud2-private-02|AWS|hard|Gateway endpoints use route tables; interface endpoints use private network interfaces|Gateway endpoints use NAT; interface endpoints always use public IPs|Both require Internet Gateway routes|Interface endpoints are only DNS CNAME records
+q-cloud2-fw-01|AWS|medium|A managed VPC network traffic inspection and filtering service|A managed relational database|A DNS registrar|A service for building containers
+q-cloud2-mon-01|AWS|medium|VPC Flow Logs|AWS Budgets|AWS Artifact|Amazon ECR
+q-cloud2-mesh-02|DevOps|hard|Both client and server authenticate with TLS certificates|TLS only encrypts server-side storage|TLS is terminated without encryption|Only the client authenticates using a password
+q-cloud2-tgw-02|AWS|hard|Connect transit gateways to route traffic between them|Attach an S3 bucket to an EC2 instance|Enable Internet access on a private subnet|Merge AWS accounts
+q-eng2-hsrp-01|Networking|medium|First-hop default gateway redundancy|DNS cache synchronization|Dynamic encryption of packet payloads|Link aggregation
+q-eng2-ether-02|Networking|medium|LACP|OSPF|BGP|STP
+q-eng2-qos-02|Networking|hard|Policing can drop or remark excess traffic; shaping buffers and delays it|Policing changes IP addresses; shaping changes port numbers|Shaping disables QoS; policing enables it|Both always discard all excess traffic
+q-eng2-mpls-02|Networking|medium|Label-switched path|Local subnet protocol|Link-state packet|Layer session port
+q-eng2-ipv6r-01|Networking|medium|fe80::/10|fc00::/7|ff00::/8|2000::/3
+q-eng2-campus-01|Networking|medium|Access, distribution, core|Physical, data link, network|Ingress, egress, transit|Edge, DNS, proxy
+q-eng2-dc-01|Networking|hard|Two-tier architecture connecting each leaf to spine switches|Single switch with no redundancy|A ring connecting only leaf switches|A three-tier campus access layer
+q-noc2-prom-03|DevOps|hard|rate(http_requests_total[5m])|sum(http_requests_total)|count(http_requests_total)|max_over_time(http_requests_total[5m])
+q-noc2-graf-02|DevOps|medium|A backend that Grafana queries for data|A CSS theme for dashboards|An access token only|A list of dashboard users
+q-noc2-zab-02|DevOps|medium|An expression defining a problem condition|A container filesystem layer|A network address translation rule|A physical power switch
+q-noc2-obs-01|DevOps|easy|Metrics, logs, traces|CPU, RAM, disk|DNS, DHCP, SSH|Build, test, deploy
+q-noc2-tel-01|Networking|hard|Devices stream measurements to collectors rather than relying only on periodic polls|Telemetry disables packet forwarding|SNMP polls only DNS records|Telemetry requires no data collection
+q-noc2-dr-01|DevOps|hard|Target recovery time and acceptable data loss measured in time|CPU utilization and RAM utilization|Request latency and throughput|Deployment frequency and code coverage

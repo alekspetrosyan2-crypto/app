@@ -1,0 +1,30 @@
+0	Pseudocódigo: total=0; j de 1 até {0} inclusive; se j mod {1}=0, total += j. Qual é o valor de total?
+5	A ordenação por inserção processa {0}. Quantas inversões (pares i<j em que a[i]>a[j]) existem antes da ordenação?
+6	Um arquivo tem {0} bytes e o tamanho do bloco é {1} bytes. Ignorando metadados e arquivos esparsos, quantos blocos são necessários?
+8	Três processos chegam nos instantes {0} com tempos de CPU {1}. FCFS não preemptivo, sem sobrecarga. Qual é o tempo de espera do terceiro processo?
+29	Pseudocódigo: x = {0}; y = {1}; print(x + y). O que é exibido?
+32	Um diretório contém {0} arquivos e {1} subdiretórios. Quantas entradas existem, excluindo . e ..?
+35	Uma consulta retorna {0} linhas e {1} colunas. Quantas células há no resultado?
+36	Uma tabela tem {0} linhas, das quais {1} possuem NULL na coluna x. O que COUNT(x) retorna?
+37	A tabela A tem {0} linhas; {1} delas têm exatamente {2} correspondências na tabela B e as demais não têm nenhuma. Quantas linhas A LEFT JOIN B produz?
+38	Uma lista HTML tem {0} itens e usa um elemento li para cada item. Quantos elementos li são necessários?
+39	Um formulário HTML tem {0} campos de texto nomeados habilitados e {1} desabilitados, sem outros controles. Quantos pares nome-valor são enviados?
+40	Uma tabela HTML tem {0} linhas e {1} colunas. Somente uma célula da primeira coluna usa rowspan="{2}" e cabe na tabela. Quantos elementos de célula são necessários?
+41	Uma caixa CSS tem altura de {0}px e largura de {1}px. Qual é sua área em pixels quadrados?
+42	Uma caixa border-box tem largura de {0}px, padding de {1}px em cada lado e border de {2}px em cada lado. Qual é a largura do conteúdo?
+43	Um contêiner flex tem largura interna de {0}px. Dois itens têm flex-basis de {1}px cada e flex-grow 1 e 2. Sem espaços ou restrições, quanto espaço livre existe para crescer?
+44	O monitoramento registra {0} eventos permitidos e {1} bloqueados. Quantos eventos ocorreram no total?
+45	Uma análise defensiva de logs processa {0} arquivos de {1} MiB em {2} segundos. Qual é o volume total em MiB?
+46	Uma fila de alertas começa com {0} eventos. Durante {1} minutos, a cada minuto chegam {2} eventos e {3} são processados. Quantos permanecem?
+47	Um serviço executa {0} instâncias em uma zona e {1} em outra. Quantas instâncias estão em execução?
+48	Um grupo de recursos contém {0} serviços. Cada um aloca {1} GiB de memória, com sobrecarga compartilhada de {2} GiB. Qual é a alocação total?
+49	Um serviço tem {0} workers. Se {1} ficarem indisponíveis e cada worker restante processar {2} tarefas/minuto, qual é a vazão máxima restante?
+50	Uma branch linear do Git tem {0} commits. Você adiciona {1} sem mesclar ou reescrever o histórico. Quantos commits existem na branch?
+51	Uma branch feature tem {0} arquivos alterados; {1} deles também foram alterados em main. Quantos arquivos foram alterados apenas em feature?
+52	Após uma base comum, main tem {0} novos commits e feature tem {1}. Um rebase de feature sobre main reaplica todos os {2} commits. Quantos commits depois da base existem no novo histórico?
+53	Um script recebe {0} nomes de arquivo, ignora {1} e processa os demais. Quantos nomes são processados?
+54	Um script escreve {0} linhas em cada um dos {1} arquivos. Quantas linhas são escritas no total?
+55	Um script tenta novamente uma tarefa com falha até {0} vezes após a tentativa inicial. Se todas as {1} tarefas independentes falharem sempre, quantas tentativas ocorrerão no total?
+56	Qual é o valor decimal do número hexadecimal sem sinal 0x{0}?
+57	Um registrador inteiro sem sinal contém {0}. Definir o bit {1} usando OR (bit 0 é o menos significativo) produz qual valor decimal?
+58	Um registrador de 16 bits sem sinal contém {0}. Após deslocá-lo logicamente {1} bits para a esquerda, apenas os 16 bits inferiores permanecem. Qual é o resultado decimal?

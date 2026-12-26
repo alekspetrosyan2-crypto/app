@@ -1,0 +1,438 @@
+# topic	 level	 concept	 code (literal \n)	 correct	 wrong1	 wrong2	 wrong3
+JavaScript	easy	printing	console.log("Hello World");	Hello World	Hello	World	undefined
+JavaScript	easy	types	console.log(typeof true);	boolean	number	string	object
+JavaScript	easy	conditions	console.log(5 === "5");	false	true	5	undefined
+JavaScript	medium	functions	function f(x) { return x * 2 + 1; }\nconsole.log(f(4));	9	8	5	undefined
+JavaScript	medium	arrays	console.log([1, 2, 3].filter(x => x > 1).join(","));	2,3	1,2,3	1	3
+JavaScript	medium	objects	const a = {x: 2};\nconst b = a;\nb.x = 4;\nconsole.log(a.x);	4	2	undefined	0
+JavaScript	hard	closures	function counter(){ let n=0; return () => ++n; }\nconst f=counter();\nconsole.log(f(), f());	1 2	1 1	0 1	2 2
+JavaScript	hard	event-loop	console.log("A");\nPromise.resolve().then(() => console.log("B"));\nconsole.log("C");	A\nC\nB	A\nB\nC	B\nA\nC	C\nA\nB
+JavaScript	hard	prototypes	const p = {x: 3};\nconst o = Object.create(p);\no.x = 5;\ndelete o.x;\nconsole.log(o.x);	3	5	undefined	null
+TypeScript	easy	types	const age: number = 12;\nconsole.log(age);	12	number	undefined	"12"
+TypeScript	easy	arrays	const xs: number[] = [2,4,6];\nconsole.log(xs.length);	3	6	2	undefined
+TypeScript	easy	tuples	const pair: [string, number] = ["id", 7];\nconsole.log(pair[1]);	7	id	undefined	2
+TypeScript	medium	union	function f(x: string | number): number {\n  return typeof x === "string" ? x.length : x * 2;\n}\nconsole.log(f("abc"));	3	6	abc	undefined
+TypeScript	medium	generics	function first<T>(a: T[]): T { return a[0]; }\nconsole.log(first([4, 8]));	4	8	[4,8]	undefined
+TypeScript	medium	optional	const u: {name?: string} = {};\nconsole.log(u.name ?? "guest");	guest	undefined	null	name
+TypeScript	hard	discriminated-union	type Shape = {kind:"square", size:number} | {kind:"circle", radius:number};\nfunction area(s:Shape){ return s.kind==="square" ? s.size*s.size : Math.PI*s.radius**2; }\nconsole.log(area({kind:"square",size:4}));	16	8	4	undefined
+TypeScript	hard	generics	function get<T,K extends keyof T>(obj:T,key:K):T[K]{return obj[key];}\nconsole.log(get({a:3,b:7},"b"));	7	3	b	undefined
+TypeScript	hard	narrowing	function f(x: unknown) { if(typeof x==="number") return x+1; return 0; }\nconsole.log(f("8"));	0	9	81	undefined
+C	easy	arithmetic	/* Inside main, stdio.h included */\nprintf("%d", 9 / 2);	4	4.5	5	2
+C	easy	variables	/* Inside main, stdio.h included */\nint x=3; x+=4; printf("%d",x);	7	3	4	12
+C	easy	arrays	/* Inside main, stdio.h included */\nint a[]={2,4,6}; printf("%d",a[1]);	4	2	6	0
+C	medium	pointers	/* Inside main, stdio.h included */\nint x=5; int *p=&x; *p=8; printf("%d",x);	8	5	0	13
+C	medium	bits	/* Inside main, stdio.h included */\nprintf("%u", (unsigned)(12 & 10));	8	2	6	14
+C	medium	strings	/* Inside main, stdio.h and string.h included */\nchar s[]="abc"; printf("%zu",strlen(s));	3	4	2	0
+C	hard	pointer-arithmetic	/* Inside main, stdio.h included */\nint a[]={5,7,9,11}; int *p=a+1; printf("%d",*(p+2));	11	7	9	5
+C	hard	structs	/* Inside main, stdio.h included */\nstruct S {int x;}; struct S a={3}; struct S b=a; b.x=8; printf("%d",a.x);	3	8	11	0
+C	hard	function-pointers	#include <stdio.h>\nint twice(int n){return n*2;}\nint main(void){int (*f)(int)=twice; printf("%d",f(6));}	12	6	36	0
+C++	easy	streams	// Inside main, iostream included\nstd::cout << "Hi";	Hi	"Hi"	0	undefined
+C++	easy	variables	// Inside main, iostream included\nint n=4; std::cout << n+3;	7	4	3	43
+C++	easy	strings	// Inside main, iostream and string included\nstd::string s="abc"; std::cout<<s.size();	3	4	2	abc
+C++	medium	references	// Inside main, iostream included\nint a=2; int& r=a; r=5; std::cout<<a;	5	2	0	7
+C++	medium	vector	// Inside main, vector and iostream included\nstd::vector<int> v{1,2}; v.push_back(9); std::cout<<v.back();	9	2	3	1
+C++	medium	lambda	// Inside main, iostream included\nint n=3; auto f=[n](int x){return n+x;}; n=5; std::cout<<f(2);	5	7	3	2
+C++	hard	virtual-dispatch	#include <iostream>\nstruct A {virtual int f(){return 1;} };\nstruct B:A {int f() override{return 2;} };\nint main(){B b; A& a=b; std::cout<<a.f();}	2	1	0	3
+C++	hard	raii	#include <iostream>\nstruct A{~A(){std::cout<<"D";}};\nint main(){{A a; std::cout<<"A";} std::cout<<"B";}	ADB	ABD	DAB	AB
+C++	hard	move-ownership	// Inside main, memory and iostream included\nauto p=std::make_unique<int>(7);\nauto q=std::move(p);\nstd::cout << (p==nullptr) << " " << *q;	1 7	0 7	7 1	0 0
+C#	easy	output	Console.WriteLine("Hello");	Hello	"Hello"	0	null
+C#	easy	types	int x=5; Console.WriteLine(x*2);	10	5	7	25
+C#	easy	arrays	int[] a={10,20,30}; Console.WriteLine(a[0]);	10	20	30	0
+C#	medium	collections	var xs=new System.Collections.Generic.List<int>{1,2};\nxs.Add(3); Console.WriteLine(xs.Count);	3	2	1	6
+C#	medium	nullability	string? name=null; Console.WriteLine(name ?? "guest");	guest	null	name	0
+C#	medium	functions	int Square(int n)=>n*n;\nConsole.WriteLine(Square(4));	16	8	4	0
+C#	hard	closures	int n=2; System.Func<int> f=()=>++n;\nConsole.WriteLine(f()+f());	7	6	8	4
+C#	hard	linq	// System.Linq imported\nConsole.WriteLine(string.Join(",", new[]{1,2,3,4}.Where(x=>x%2==0).Select(x=>x*3)));	6,12	2,4	3,6,9,12	3,9
+C#	hard	exceptions	try { throw new InvalidOperationException(); }\ncatch (Exception) { Console.Write("A"); }\nfinally { Console.Write("B"); }	AB	A	B	BA
+Java	easy	output	// Inside main\nSystem.out.println("Hello");	Hello	"Hello"	null	0
+Java	easy	arithmetic	// Inside main\nSystem.out.println(11 / 3);	3	3.666666667	4	0
+Java	easy	arrays	// Inside main\nint[] a={3,6,9}; System.out.println(a.length);	3	9	2	6
+Java	medium	strings	// Inside main\nSystem.out.println("hello".substring(1,4));	ell	ello	hel	hell
+Java	medium	collections	// Inside main\nvar xs=new java.util.ArrayList<Integer>();\nxs.add(4); xs.add(7); xs.remove(0); System.out.println(xs.get(0));	7	4	0	1
+Java	medium	exceptions	// Inside main\ntry { int n=Integer.parseInt("x"); } catch(NumberFormatException e) { System.out.println("invalid"); }	invalid	x	0	Exception
+Java	hard	virtual-dispatch	class A { int f(){return 1;} }\nclass B extends A { @Override int f(){return 3;} }\nclass Main { public static void main(String[] args){ A a=new B(); System.out.println(a.f()); } }	3	1	0	4
+Java	hard	streams	// Inside main\nSystem.out.println(java.util.stream.IntStream.range(1,5).filter(x->x%2==0).sum());	6	10	4	2
+Java	hard	equality	// Inside main\nString a=new String("x"); String b=new String("x");\nSystem.out.println(a==b); System.out.println(a.equals(b));	false\ntrue	true\ntrue	false\nfalse	true\nfalse
+Go	easy	output	// Inside main, fmt imported\nfmt.Println("Hello")	Hello	"Hello"	nil	0
+Go	easy	variables	// Inside main, fmt imported\nx := 4; fmt.Println(x+1)	5	4	41	0
+Go	easy	slices	// Inside main, fmt imported\na := []int{2,4,6}; fmt.Println(a[1])	4	2	6	0
+Go	medium	functions	// Inside main, fmt imported\nf := func(x int) int { return x*2 }; fmt.Println(f(4))	8	4	6	0
+Go	medium	maps	// Inside main, fmt imported\nm := map[string]int{"a": 7}; fmt.Println(m["b"])	0	7	nil	false
+Go	medium	loops	// Inside main, fmt imported\ns:=0; for _,x:=range []int{1,3,5}{ s+=x }; fmt.Println(s)	9	3	5	0
+Go	hard	defer	// Inside main, fmt imported\ndefer fmt.Print("A"); defer fmt.Print("B"); fmt.Print("C")	CBA	ABC	CAB	BAC
+Go	hard	channels	// Inside main, fmt imported\nc := make(chan int, 1); c <- 4; close(c); x,ok:=<-c; fmt.Println(x,ok)	4 true	0 false	4 false	0 true
+Go	hard	slices	// Inside main, fmt imported\na:=[]int{1,2,3}; b:=a[1:]; b[0]=9; fmt.Println(a)	[1 9 3]	[1 2 3]	[9 2 3]	[1 9]
+Rust	easy	output	fn main(){println!("Hello");}	Hello	"Hello"	0	None
+Rust	easy	arithmetic	fn main(){let x=7;println!("{}",x/2);}	3	3.5	4	2
+Rust	easy	arrays	fn main(){let a=[2,4,6];println!("{}",a[1]);}	4	2	6	0
+Rust	medium	options	fn main(){let x: Option<i32>=None;println!("{}",x.unwrap_or(5));}	5	None	0	Error
+Rust	medium	iterators	fn main(){let a=[1,2,3];println!("{}",a.iter().sum::<i32>());}	6	3	5	0
+Rust	medium	match	fn main(){let n=2;println!("{}",match n {1=>"A",2=>"B",_=>"C"});}	B	A	C	2
+Rust	hard	borrowing	fn main(){let mut n=2; {let p=&mut n;*p+=6;} println!("{}",n);}	8	2	6	Error
+Rust	hard	iterators	fn main(){let v:Vec<i32>=(1..5).filter(|x|x%2==0).map(|x|x*3).collect();println!("{:?}",v);}	[6, 12]	[3, 6, 9, 12]	[2, 4]	[6, 12, 18]
+Rust	hard	results	fn main(){let x:Result<i32,&str>=Ok(3);let y=x.map(|n|n*n).unwrap_or(0);println!("{}",y);}	9	3	0	Err
+Swift	easy	output	print("Hello")	Hello	"Hello"	nil	0
+Swift	easy	variables	let n=4\nprint(n+2)	6	4	2	42
+Swift	easy	arrays	let a=[2,4,6]\nprint(a[1])	4	2	6	0
+Swift	medium	optionals	let n:Int?=nil\nprint(n ?? 5)	5	nil	Optional(5)	0
+Swift	medium	closures	let f:(Int)->Int={ $0*2 }\nprint(f(7))	14	7	9	0
+Swift	medium	dictionaries	let d=["a":3]\nprint(d["b",default:9])	9	3	nil	0
+Swift	hard	value-semantics	struct S { var n:Int }\nvar a=S(n:2)\nvar b=a\nb.n=8\nprint(a.n)	2	8	10	0
+Swift	hard	closures	var n=0\nlet f={n+=1;return n}\nprint(f(), f())	1 2	0 1	1 1	2 2
+Swift	hard	pattern-matching	let v:Int?=4\nswitch v {case .some(let x) where x>3:print("A");default:print("B")}	A	B	4	nil
+Kotlin	easy	output	println("Hello")	Hello	"Hello"	null	0
+Kotlin	easy	variables	val x=7\nprintln(x+2)	9	7	72	2
+Kotlin	easy	ranges	println((1..3).count())	3	2	4	1
+Kotlin	medium	nullability	val x:String?=null\nprintln(x?.length ?: 5)	5	null	0	Error
+Kotlin	medium	collections	println(listOf(1,2,3).map{it*2})	[2, 4, 6]	[1, 2, 3]	[2, 3, 4]	12
+Kotlin	medium	when	val n=2\nprintln(when(n){1->"a";2->"b";else->"c"})	b	a	c	2
+Kotlin	hard	sequences	println(generateSequence(1){it+1}.take(4).filter{it%2==0}.toList())	[2, 4]	[1, 2, 3, 4]	[1, 3]	[2, 4, 6]
+Kotlin	hard	data-classes	data class S(val n:Int)\nval a=S(3)\nval b=a.copy(n=5)\nprintln(a.n+b.n)	8	10	6	5
+Kotlin	hard	extension-fns	fun Int.twice()=this*2\nprintln(4.twice().twice())	16	8	4	12
+PHP	easy	output	<?php echo "Hello";	Hello	"Hello"	0	NULL
+PHP	easy	operators	<?php echo "a" . "b";	ab	a b	a.b	0
+PHP	easy	arrays	<?php $a=[2,4,6]; echo $a[1];	4	2	6	0
+PHP	medium	associative-arrays	<?php $a=["x"=>3]; echo $a["x"]+2;	5	3	32	0
+PHP	medium	functions	<?php function f($x,$y=3){return $x*$y;} echo f(4);	12	7	4	0
+PHP	medium	null-coalesce	<?php $a=[]; echo $a["x"] ?? "none";	none	0	NULL	x
+PHP	hard	closures	<?php $n=3; $f=function($x) use ($n){return $x+$n;}; $n=8; echo $f(2);	5	10	3	2
+PHP	hard	references	<?php $a=2; $b=&$a; $b=7; echo $a;	7	2	9	0
+PHP	hard	generators	<?php function g(){yield 2;yield 4;} foreach(g() as $x){echo $x;}	24	2 4	6	4
+Ruby	easy	output	puts "Hello"	Hello	"Hello"	nil	0
+Ruby	easy	arithmetic	puts 9 / 2	4	4.5	5	2
+Ruby	easy	arrays	puts [2,4,6][1]	4	2	6	nil
+Ruby	medium	blocks	p [1,2,3].map { |x| x*2 }	[2, 4, 6]	[1, 2, 3]	[2, 3, 4]	12
+Ruby	medium	hashes	h={a: 4}\nputs h.fetch(:b, 7)	7	4	nil	0
+Ruby	medium	ranges	p (1...4).to_a	[1, 2, 3]	[1, 2, 3, 4]	[0, 1, 2, 3]	[4]
+Ruby	hard	closures	n=0\nf=-> { n+=1 }\nputs f.call + f.call	3	2	4	0
+Ruby	hard	enumerators	p (1..10).lazy.select { |x| x.even? }.take(3).force	[2, 4, 6]	[2, 4, 6, 8, 10]	[1, 3, 5]	[2, 3, 4]
+Ruby	hard	inheritance	class A; def x; 2; end; end\nclass B < A; def x; super+3; end; end\nputs B.new.x	5	2	3	nil
+Dart	easy	output	void main(){print("Hello");}	Hello	"Hello"	null	0
+Dart	easy	arithmetic	void main(){print(9 ~/ 2);}	4	4.5	5	2
+Dart	easy	lists	void main(){print([2,4,6][1]);}	4	2	6	null
+Dart	medium	nullability	void main(){int? n; print(n ?? 5);}	5	null	0	Error
+Dart	medium	functions	void main(){int f(int n)=>n*2; print(f(4));}	8	4	6	0
+Dart	medium	collections	void main(){print([1,2,3].where((x)=>x>1).toList());}	[2, 3]	[1, 2, 3]	[1]	[]
+Dart	hard	async	Future<void> main() async { print(await Future.value(4).then((x)=>x*2)); }	8	4	Future	0
+Dart	hard	closures	void main(){var n=0; int f()=>++n; print(f()+f());}	3	2	4	0
+Dart	hard	cascades	class B { int n=1; }\nvoid main(){var b=B()..n=5;print(b.n);}	5	1	0	null
+Lua	easy	output	print("Hello")	Hello	"Hello"	nil	0
+Lua	easy	tables	local a={2,4,6}; print(a[1])	2	4	6	nil
+Lua	easy	strings	print("a" .. "b")	ab	a b	a.b	nil
+Lua	medium	functions	local function f(x) return x*2 end\nprint(f(5))	10	5	7	nil
+Lua	medium	tables	local t={x=4}; print(t.x+2)	6	4	2	nil
+Lua	medium	loops	local s=0\nfor i=1,3 do s=s+i end\nprint(s)	6	3	5	0
+Lua	hard	metatables	local t=setmetatable({}, {__index={x=7}})\nprint(t.x)	7	nil	0	x
+Lua	hard	closures	local function counter() local n=0; return function() n=n+1; return n end end\nlocal f=counter(); local a=f(); print(a+f())	3	2	4	0
+Lua	hard	coroutines	local c=coroutine.create(function() coroutine.yield(3); return 7 end)\nlocal ok,v=coroutine.resume(c); print(v)	3	7	true	nil
+R	easy	vectors	c(2,4,6)[1] |> print()	[1] 2	[1] 4	[1] 6	[1] 0
+R	easy	arithmetic	print(3+4)	[1] 7	[1] 3	[1] 4	[1] 34
+R	easy	strings	cat("Hello")	Hello	"Hello"	NULL	NA
+R	medium	vectorization	print(sum(c(1,2,3)*2))	[1] 12	[1] 6	[1] 3	[1] 9
+R	medium	missing-values	print(sum(c(1,NA,3),na.rm=TRUE))	[1] 4	[1] NA	[1] 3	[1] 1
+R	medium	dataframes	d<-data.frame(x=c(2,4),y=c(5,6)); print(sum(d$x))	[1] 6	[1] 11	[1] 17	[1] 2
+R	hard	closures	make<-function(){n<-0;function(){n<<-n+1;n}}\nf<-make();print(f()+f())	[1] 3	[1] 2	[1] 4	[1] 0
+R	hard	apply	print(sum(vapply(list(1:3,4:5),length,integer(1))))	[1] 5	[1] 2	[1] 15	[1] 3
+R	hard	factors	f<-factor(c("b","a","b"),levels=c("a","b"));print(as.integer(f))	[1] 2 1 2	[1] 1 2 1	[1] 1 1 2	[1] 2 2 1
+Scala	easy	output	println("Hello")	Hello	"Hello"	null	0
+Scala	easy	variables	val x=4\nprintln(x+2)	6	4	2	42
+Scala	easy	lists	println(List(2,4,6).head)	2	4	6	0
+Scala	medium	options	println(Option.empty[Int].getOrElse(5))	5	None	0	null
+Scala	medium	collections	println(List(1,2,3).map(_*2))	List(2, 4, 6)	List(1, 2, 3)	List(2, 3, 4)	12
+Scala	medium	pattern-matching	val n=2\nprintln(n match {case 1=>"a";case 2=>"b";case _=>"c"})	b	a	c	2
+Scala	hard	fold	println(List(1,2,3).foldLeft(10)(_ - _))	4	16	6	-4
+Scala	hard	flatmap	println(List(1,2).flatMap(x=>List(x,x*10)))	List(1, 10, 2, 20)	List(1, 2, 10, 20)	List(List(1, 10), List(2, 20))	List(10, 20)
+Scala	hard	for-comprehension	println(for {x <- List(1,2); y <- List(3,4) if x+y>5} yield x*y)	List(8)	List(3, 4, 6, 8)	List(6, 8)	List(7)
+Perl	easy	output	print "Hello";	Hello	"Hello"	0	undef
+Perl	easy	scalars	my $n=4; print $n+2;	6	4	42	0
+Perl	easy	arrays	my @a=(2,4,6); print $a[1];	4	2	6	0
+Perl	medium	hashes	my %h=(a=>3,b=>5); print $h{b};	5	3	b	0
+Perl	medium	regex	my $s="abc123"; $s=~/([0-9]+)/; print $1;	123	abc	abc123	1
+Perl	medium	loops	my $s=0; $s+=$_ for (1..3); print $s;	6	3	5	0
+Perl	hard	context	my @a=(2,4,6); my $n=@a; print $n;	3	6	246	0
+Perl	hard	closures	my $n=0; my $f=sub {++$n}; my $a=$f->(); print $a+$f->();	3	2	4	0
+Perl	hard	map-grep	print join(",",map {$_*2} grep {$_%2==0} (1..5));	4,8	2,4	2,4,6,8,10	2,6,10
+Bash	easy	output	echo "Hello"	Hello	"Hello"	0	$Hello
+Bash	easy	variables	x=3\necho "$x"	3	x	$x	0
+Bash	easy	arithmetic	echo $((9 / 2))	4	4.5	5	2
+Bash	medium	conditions	if [ 5 -gt 3 ]; then echo yes; else echo no; fi	yes	no	true	5
+Bash	medium	loops	for x in a b c; do printf '%s' "$x"; done	abc	a b c	cba	a
+Bash	medium	parameter-expansion	x=abcdef\necho "${x:2:3}"	cde	abc	bcd	def
+Bash	hard	return-status	false || echo fallback	fallback	false	0	true
+Bash	hard	pipelines	set -o pipefail\nfalse | true\necho $?	1	0	2	127
+Bash	hard	arrays	a=(one two three)\nprintf '%s\n' "${a[@]:1:2}"	two\nthree	one\ntwo	one\ntwo\nthree	three
+PowerShell	easy	output	Write-Output "Hello"	Hello	"Hello"	0	$null
+PowerShell	easy	variables	$x=4; Write-Output ($x+2)	6	4	42	0
+PowerShell	easy	arrays	$a=@(2,4,6); Write-Output $a[1]	4	2	6	0
+PowerShell	medium	pipeline	1..4 | Where-Object {$_ -gt 2}	3\n4	1\n2\n3\n4	1\n2	4
+PowerShell	medium	hashtables	$h=@{a=3;b=5}; $h.b	5	3	b	0
+PowerShell	medium	functions	function Add-Two($n){$n+2}; Add-Two 5	7	5	2	0
+PowerShell	hard	pipeline	(1..5 | Where-Object {$_ % 2 -eq 0} | Measure-Object -Sum).Sum	6	15	2	4
+PowerShell	hard	objects	$o=[pscustomobject]@{Name="Ada";Age=20}; $o.Name	Ada	Name	20	$null
+PowerShell	hard	exceptions	try { throw "x" } catch { "caught" } finally { "end" }	caught\nend	x	end	caught
+Haskell	easy	output	main = putStrLn "Hello"	Hello	"Hello"	()	Nothing
+Haskell	easy	lists	main = print (head [2,4,6])	2	4	6	[]
+Haskell	easy	arithmetic	main = print (7 + 2)	9	7	2	72
+Haskell	medium	map	main = print (map (*2) [1,2,3])	[2,4,6]	[1,2,3]	[2,3,4]	12
+Haskell	medium	patterns	main = print (case Just 4 of {Just x -> x+1; Nothing -> 0})	5	4	0	Nothing
+Haskell	medium	filter	main = print (filter even [1..5])	[2,4]	[1,3,5]	[1,2,3,4,5]	[]
+Haskell	hard	laziness	main = print (take 4 (iterate (+2) 1))	[1,3,5,7]	[2,4,6,8]	[1,3,5]	[1,2,3,4]
+Haskell	hard	folds	main = print (foldl (-) 10 [1,2,3])	4	16	6	-4
+Haskell	hard	monads	main = print (Just 3 >>= (\x -> Just (x*2)))	Just 6	Just 3	Nothing	6
+Elixir	easy	output	IO.puts("Hello")	Hello	"Hello"	nil	0
+Elixir	easy	patterns	{x,y}={2,4}\nIO.puts(y)	4	2	{2,4}	nil
+Elixir	easy	lists	IO.puts(hd([2,4,6]))	2	4	6	nil
+Elixir	medium	enumeration	IO.inspect(Enum.map([1,2,3], &(&1*2)), charlists: :as_lists)	[2, 4, 6]	[1, 2, 3]	[2, 3, 4]	12
+Elixir	medium	maps	m=%{a: 4}\nIO.puts(Map.get(m,:b,7))	7	4	nil	0
+Elixir	medium	case	IO.puts(case {:ok, 5} do {:ok, n} -> n+1; _ -> 0 end)	6	5	0	:ok
+Elixir	hard	pipeline	IO.puts(1..5 |> Enum.filter(&(rem(&1,2)==0)) |> Enum.sum())	6	15	2	4
+Elixir	hard	streams	IO.inspect(Stream.iterate(2, &(&1+2)) |> Enum.take(3), charlists: :as_lists)	[2, 4, 6]	[0, 2, 4]	[2, 3, 4]	[]
+Elixir	hard	processes	send(self(), {:value, 7})\nreceive do {:value, n}-> IO.puts(n*2) end	14	7	0	:value
+Zig	easy	arithmetic	const std=@import("std");\npub fn main() void {std.debug.print("{d}", .{@as(u32,7)+2});}	9	7	2	72
+Zig	easy	output	const std=@import("std");\npub fn main() void {std.debug.print("Hello", .{});}	Hello	"Hello"	0	null
+Zig	easy	arrays	const std=@import("std");\npub fn main() void {const a=[_]u8{2,4,6};std.debug.print("{d}", .{a[1]});}	4	2	6	0
+Zig	medium	optionals	const std=@import("std");\npub fn main() void {const x:?u32=null;std.debug.print("{d}", .{x orelse 5});}	5	null	0	error
+Zig	medium	loops	const std=@import("std");\npub fn main() void {var s:u32=0;for (0..4) |i| {s+=@intCast(i);} std.debug.print("{d}", .{s});}	6	10	4	0
+Zig	medium	functions	const std=@import("std");\nfn twice(n:u32)u32{return n*2;}\npub fn main()void{std.debug.print("{d}",.{twice(4)});}	8	4	6	0
+Zig	hard	errors	const std=@import("std");\nfn f() error{Bad}!u32{return error.Bad;}\npub fn main() void {std.debug.print("{d}", .{f() catch 7});}	7	0	error.Bad	null
+Zig	hard	defer	const std=@import("std");\npub fn main()void{defer std.debug.print("A",.{}); defer std.debug.print("B",.{});std.debug.print("C",.{});}	CBA	ABC	CAB	BAC
+Zig	hard	overflow	const std=@import("std");\npub fn main()void{const x:u8=250;std.debug.print("{d}",.{x +% 10});}	4	260	255	0
+Julia	easy	output	println("Hello")	Hello	"Hello"	nothing	0
+Julia	easy	arithmetic	println(7+2)	9	7	2	72
+Julia	easy	arrays	println([2,4,6][1])	2	4	6	0
+Julia	medium	broadcast	println([1,2,3].*2)	[2, 4, 6]	[1, 2, 3]	[2, 3, 4]	12
+Julia	medium	functions	f(x)=x^2\nprintln(f(4))	16	8	4	0
+Julia	medium	dictionaries	d=Dict("a"=>3)\nprintln(get(d,"b",7))	7	3	nothing	0
+Julia	hard	multiple-dispatch	f(x::Int)=1\nf(x::Float64)=2\nprintln(f(3)+f(3.0))	3	2	4	0
+Julia	hard	comprehension	println([x^2 for x in 1:5 if iseven(x)])	[4, 16]	[1, 4, 9, 16, 25]	[2, 4]	[4, 9]
+Julia	hard	views	a=[1,2,3];b=view(a,2:3);b[1]=9;println(a)	[1, 9, 3]	[1, 2, 3]	[9, 2, 3]	[1, 9]
+MATLAB	easy	output	disp('Hello')	Hello	'Hello'	0	[]
+MATLAB	easy	arithmetic	disp(7+2)	9	7	2	72
+MATLAB	easy	indexing	a=[2 4 6]; disp(a(1))	2	4	6	0
+MATLAB	medium	matrix	disp(sum([1 2;3 4], 'all'))	10	4	6	8
+MATLAB	medium	logical-indexing	a=[1 2 3 4]; disp(sum(a(a>2)))	7	10	3	4
+MATLAB	medium	functions	f=@(x) x.^2; disp(f(4))	16	8	4	0
+MATLAB	hard	matrix	disp(det([2 0;0 3]))	6	5	0	9
+MATLAB	hard	broadcast	disp(sum([1;2].*[3;4]))	11	21	10	14
+MATLAB	hard	linear-indexing	A=[1 2;3 4]; disp(A(2))	3	2	1	4
+SQL	easy	select	SELECT 7 + 2;	9	7	2	72
+SQL	easy	strings	SELECT LENGTH('abc');	3	4	2	0
+SQL	easy	nulls	SELECT COALESCE(NULL, 5);	5	NULL	0	Error
+SQL	medium	where	WITH t(x) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3) SELECT SUM(x) FROM t WHERE x > 1;	5	6	3	2
+SQL	medium	count	WITH t(x) AS (SELECT 1 UNION ALL SELECT NULL UNION ALL SELECT 3) SELECT COUNT(x) FROM t;	2	3	1	0
+SQL	medium	grouping	WITH t(x) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 2) SELECT COUNT(*) FROM t GROUP BY x HAVING x=1;	2	3	1	0
+SQL	hard	joins	WITH a(x) AS (SELECT 1 UNION ALL SELECT 2), b(x) AS (SELECT 1 UNION ALL SELECT 1) SELECT COUNT(*) FROM a LEFT JOIN b ON a.x=b.x;	3	2	4	1
+SQL	hard	subqueries	WITH t(x) AS (SELECT 1 UNION ALL SELECT 3 UNION ALL SELECT 5) SELECT COUNT(*) FROM t WHERE x > (SELECT AVG(x) FROM t);	1	2	3	0
+SQL	hard	window-functions	WITH t(x) AS (SELECT 1 UNION ALL SELECT 3 UNION ALL SELECT 5) SELECT SUM(x) OVER (ORDER BY x ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM t ORDER BY x DESC LIMIT 1;	9	5	4	3
+Assembly	easy	registers	mov eax, 5\nadd eax, 2	7	5	2	0
+Assembly	easy	arithmetic	mov eax, 9\nsub eax, 3	6	9	3	12
+Assembly	easy	bits	mov eax, 3\nshl eax, 1	6	3	1	0
+Assembly	medium	bits	mov eax, 12\nand eax, 10	8	2	6	14
+Assembly	medium	registers	mov eax, 3\nmov ebx, 5\nxchg eax, ebx	5	3	8	0
+Assembly	medium	loops	mov eax, 0\nmov ecx, 3\nagain: inc eax\nloop again	3	2	4	0
+Assembly	hard	flags	mov eax, 4\nsub eax, 4\njz done\nmov eax, 9\ndone:	0	4	9	1
+Assembly	hard	shift	mov eax, 0x80000000\nshr eax, 31	1	0	2147483648	2
+Assembly	hard	stack	mov eax, 7\npush eax\nmov eax, 2\npop eax	7	2	9	0
+Solidity	easy	arithmetic	function f() public pure returns (uint) { return 9 / uint(2); }	4	4.5	5	2
+Solidity	easy	booleans	function f() public pure returns (bool) { return 3 < 5; }	true	false	3	5
+Solidity	easy	types	function f() public pure returns (uint8) { return type(uint8).max; }	255	256	127	0
+Solidity	medium	array	function f() public pure returns (uint) { uint[] memory a=new uint[](3); a[1]=7; return a[1]; }	7	3	0	1
+Solidity	medium	conditions	function f() public pure returns (uint) { uint n=7; return n>5 ? 2 : 3; }	2	3	7	0
+Solidity	medium	loops	function f() public pure returns (uint) { uint s; for(uint i=0;i<4;i++){s+=i;} return s; }	6	10	4	0
+Solidity	hard	overflow	function f() public pure returns (uint8) { uint8 x=255; unchecked { x+=1; } return x; }	0	256	255	1
+Solidity	hard	bytes	function f() public pure returns (uint) { return bytes("ABC").length; }	3	4	32	0
+Solidity	hard	bitwise	function f() public pure returns (uint) { return (uint(5) << 2) & 15; }	4	20	15	5
+JavaScript	easy	strings	console.log("abcdef".slice(1, 4))	bcd	abc	bcde	cde
+JavaScript	easy	types	console.log(typeof null)	object	null	undefined	boolean
+JavaScript	easy	arrays	console.log([2,4,6].includes(4))	true	false	4	1
+JavaScript	medium	destructuring	const {a=3,b=4}={a:0}; console.log(a+b)	4	7	3	0
+JavaScript	medium	optional-chaining	const x={}; console.log(x.a?.b ?? 7)	7	undefined	null	Error
+JavaScript	medium	collections	const m=new Map(); const k={}; m.set(k,5); console.log(m.get({}),m.get(k))	undefined 5	5 5	undefined undefined	5 undefined
+JavaScript	medium	spread	const a={x:1,y:2}; const b={...a,x:3}; console.log(b.x,b.y)	3 2	1 2	3 3	1 3
+JavaScript	medium	arrays	console.log([1,2,3].reduce((a,b)=>a*b,2))	12	6	8	18
+JavaScript	hard	event-loop	console.log("a"); Promise.resolve().then(()=>console.log("b")); console.log("c");	a\nc\nb	a\nb\nc	b\na\nc	c\na\nb
+JavaScript	hard	closures	function f(){let n=0; return ()=>++n;} const a=f(),b=f(); console.log(a(),a(),b());	1 2 1	1 2 3	0 1 0	1 1 1
+JavaScript	hard	prototype	const p={x:1}; const a=Object.create(p); a.x=2; delete a.x; console.log(a.x);	1	2	undefined	null
+JavaScript	hard	symbols	const a=Symbol("x"), b=Symbol("x"); console.log(a===b,Symbol.for("x")===Symbol.for("x"));	false true	true true	false false	true false
+JavaScript	hard	descriptors	const x={}; Object.defineProperty(x,"a",{value:1,enumerable:false}); console.log(x.a,Object.keys(x).length);	1 0	1 1	undefined 0	undefined 1
+JavaScript	hard	collections	const s=new Set([NaN,NaN,0,-0]); console.log(s.size);	2	4	3	1
+JavaScript	hard	promises	Promise.allSettled([Promise.resolve(1),Promise.reject("x")]).then(a=>console.log(a.map(x=>x.status).join(",")));	fulfilled,rejected	fulfilled,fulfilled	rejected,rejected	rejected,fulfilled
+JavaScript	hard	generator	function* g(){const x=yield 2; yield x+1;} const i=g(); console.log(i.next().value,i.next(9).value);	2 10	2 9	9 10	undefined 10
+JavaScript	hard	coercion	console.log(Object.is(-0,0),Object.is(NaN,NaN));	false true	true false	true true	false false
+JavaScript	hard	classes	class A {static n=1; static f(){return this.n}} class B extends A {static n=5} console.log(B.f());	5	1	undefined	Error
+JavaScript	hard	arrays	const a=Array(3); let n=0;a.forEach(()=>n++);console.log(n,a.length);	0 3	3 3	3 0	0 0
+JavaScript	hard	proxies	const p=new Proxy({a:2},{get:(o,k)=>o[k]*3});console.log(p.a);	6	2	undefined	3
+SQL	easy	expressions	SELECT COALESCE(NULL, 8, 9);	8	9	NULL	0
+SQL	easy	filtering	SELECT COUNT(*) FROM (SELECT 1 WHERE 1=0);	0	1	NULL	Error
+SQL	easy	strings	SELECT LENGTH('hello');	5	4	6	hello
+SQL	medium	aggregation	WITH t(x) AS (VALUES (1),(1),(2),(NULL)) SELECT COUNT(DISTINCT x) FROM t;	2	3	4	1
+SQL	medium	nulls	WITH t(x) AS (VALUES (NULL),(5),(9)) SELECT COUNT(x) FROM t;	2	3	1	0
+SQL	medium	joins	WITH a(x) AS (VALUES (1),(2)), b(x) AS (VALUES (2),(2)) SELECT COUNT(*) FROM a JOIN b USING(x);	2	1	3	4
+SQL	medium	case	SELECT CASE WHEN NULL THEN 1 ELSE 2 END;	2	1	NULL	0
+SQL	hard	windows	WITH t(x) AS (VALUES (10),(10),(20)), ranked AS (SELECT RANK() OVER(ORDER BY x) AS r,x FROM t) SELECT r FROM ranked WHERE x=20;	3	2	1	4
+SQL	hard	windows	WITH t(x) AS (VALUES (10),(10),(20)), r AS (SELECT DENSE_RANK() OVER(ORDER BY x) AS n,x FROM t) SELECT n FROM r WHERE x=20;	2	3	1	0
+SQL	hard	nulls	SELECT 3 NOT IN (1,NULL);	NULL	1	0	3
+SQL	hard	recursive	WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x*2 FROM c WHERE x<8) SELECT SUM(x) FROM c;	15	7	16	14
+SQL	hard	windows	WITH t(x) AS (VALUES (2),(3),(5)), w AS (SELECT x,LAG(x,1,0) OVER(ORDER BY x) AS prev FROM t) SELECT SUM(x-prev) FROM w;	5	10	2	3
+SQL	hard	joins	WITH a(x) AS (VALUES (1),(2)), b(x) AS (VALUES (2),(2)) SELECT COUNT(*) FROM a LEFT JOIN b USING(x);	3	2	4	1
+SQL	hard	exists	WITH t(x) AS (VALUES (1),(2),(NULL)) SELECT COUNT(*) FROM t a WHERE NOT EXISTS (SELECT 1 FROM t b WHERE b.x=a.x);	1	0	2	3
+SQL	hard	grouping	WITH t(k,v) AS (VALUES ('a',2),('a',3),('b',1)), g AS (SELECT k,SUM(v) s FROM t GROUP BY k HAVING SUM(v)>2) SELECT SUM(s) FROM g;	5	6	3	2
+Swift	easy	strings	print("hi".uppercased())	HI	Hi	hi	2
+Swift	easy	operators	print(17 % 5)	2	3	3.4	0
+Swift	medium	collections	print([1,2,3,4].filter{$0 % 2 == 0})	[2, 4]	[1, 3]	[1, 2, 3, 4]	[4]
+Swift	medium	functions	func f(_ n:Int=3)->Int { n*n }\nprint(f())	9	3	6	0
+Swift	hard	reference-semantics	class C {var n=1}\nlet a=C(); let b=a; b.n=4; print(a.n)	4	1	0	5
+Swift	hard	protocol-extension	protocol P {}\nextension P { func f()->Int {1} }\nstruct S:P {func f()->Int {2}}\nlet p:any P=S();print(p.f())	1	2	0	Error
+Kotlin	easy	strings	println("abc".length)	3	2	4	abc
+Kotlin	easy	conditions	println(if (4>3) "yes" else "no")	yes	no	true	4
+Kotlin	medium	collections	println(listOf("a","bb","c").groupBy{it.length}[2]?.size)	1	2	3	null
+Kotlin	medium	strings	println("a,b,c".split(",").last())	c	b	a	3
+Kotlin	hard	mutable-collections	val a=mutableListOf(1,2); val b=a; b.add(3); println(a.size)	3	2	1	4
+Kotlin	hard	dispatch	open class A {open fun f()=1}; class B:A(){override fun f()=2}; val a:A=B();println(a.f())	2	1	0	Error
+Ruby	easy	strings	puts "abc".reverse	cba	abc	bca	3
+Ruby	easy	booleans	puts(0 ? "yes" : "no")	yes	no	0	false
+Ruby	medium	collections	p [3,1,2,1].uniq.sort	[1, 2, 3]	[3, 1, 2]	[1, 1, 2, 3]	[1, 3]
+Ruby	medium	blocks	puts [1,2,3].reduce(0){|a,x| a+x*x}	14	6	9	36
+Ruby	hard	lookup	module M;def f;3;end;end\nclass C;prepend M; def f;5;end;end\nputs C.new.f	3	5	nil	Error
+Ruby	hard	hash-default	h=Hash.new{|x,k| x[k]=[]}; h[:a]<<1; h[:b]<<2; p h[:a]	[1]	[1, 2]	[2]	[]
+Dart	easy	strings	void main(){print("abc".length);}	3	2	4	abc
+Dart	easy	sets	void main(){print({1,1,2}.length);}	2	3	1	0
+Dart	medium	maps	void main(){var m={"a":1};m.putIfAbsent("a",()=>3);print(m["a"]);}	1	3	null	4
+Dart	medium	collections	void main(){print([1,2,3].fold<int>(0,(a,b)=>a+b*b));}	14	6	9	36
+Dart	hard	generators	Iterable<int> f() sync* {yield 2;yield 4;}\nvoid main(){print(f().map((n)=>n+1).toList());}	[3, 5]	[2, 4]	[1, 3]	[7]
+Dart	hard	identity	void main(){var a=[1];var b=[1];print(identical(a,b));}	false	true	1	null
+Lua	easy	truthiness	print(0 and "yes" or "no")	yes	no	0	nil
+Lua	easy	strings	print(string.len("abc"))	3	2	4	abc
+Lua	medium	multiple-return	local function f() return 2,3 end\nlocal a,b=f();print(a+b)	5	2	3	nil
+Lua	medium	tables	local a={1,2};table.insert(a,1,9);print(a[1]+a[3])	11	3	10	9
+Lua	hard	metamethod	local mt={__add=function(a,b)return a.n+b.n end};local a=setmetatable({n=4},mt);local b=setmetatable({n=7},mt);print(a+b)	11	47	3	nil
+Lua	hard	closures	local x=1;local function f() local x=3; return function()return x end end;print(f()())	3	1	0	nil
+R	easy	length	print(length(c(4,5,6)))	[1] 3	[1] 2	[1] 6	[1] 0
+R	easy	indexing	print(c(3,7,9)[-2])	[1] 3 9	[1] 7	[1] 3 7	[1] 7 9
+R	medium	recycling	print(c(1,2,3,4)+c(10,20))	[1] 11 22 13 24	[1] 11 22 33 44	[1] 11 22	[1] 10 20 10 20
+R	medium	aggregation	print(aggregate(c(1,2,3),list(c("a","a","b")),sum)$x)	[1] 3 3	[1] 1 2 3	[1] 2 3	[1] 6
+R	hard	scoping	x<-1; f<-local({x<-5;function()x}); x<-9; print(f())	[1] 5	[1] 9	[1] 1	[1] 0
+R	hard	indexing	m<-matrix(1:6,nrow=2); print(m[2,3])	[1] 6	[1] 3	[1] 5	[1] 4
+Scala	easy	strings	println("abc".reverse)	cba	abc	bca	3
+Scala	easy	ranges	println((1 until 4).size)	3	4	2	1
+Scala	medium	collections	println(List(1,2,3,4).filter(_ % 2 == 0).sum)	6	10	4	2
+Scala	medium	options	println(Option(null).getOrElse("fallback"))	fallback	null	None	Some
+Scala	hard	patterns	val xs=List(1,2,3);val n=xs match {case a::b::rest=>a+b+rest.size;case _=>0};println(n)	4	3	6	0
+Scala	hard	evaluation	var n=0;lazy val x={n+=1;n}; val a=x+x;println(n)	1	2	0	3
+Perl	easy	strings	print length("abc")	3	2	4	abc
+Perl	easy	arithmetic	print 17 % 5	2	3	3.4	0
+Perl	medium	hashes	my %h=(a=>2,b=>3);print $h{a}+$h{b}	5	6	2	3
+Perl	medium	regex	my $s="ab12";$s=~s/\d+/X/;print $s	abX	Xab	ab12	abXX
+Perl	hard	closures	sub counter {my $x=3; return sub{++$x}} my $c=counter();my $a=$c->();print $a+$c->()	9	7	8	10
+Perl	hard	references	my @a=(1,2);my $r=\@a;push @$r,3;print scalar @a	3	2	1	0
+Bash	easy	expansion	x=abc; printf '%s' "${#x}"	3	abc	2	0
+Bash	easy	arithmetic	printf '%s' "$((17%5))"	2	3	5	17
+Bash	medium	quoting	x='a b'; set -- "$x"; printf '%s' "$#"	1	2	0	3
+Bash	medium	parameter-expansion	x=abc.txt; printf '%s' "${x%.txt}"	abc	abc.txt	txt	.txt
+Bash	hard	subshell	x=1; (x=8); printf '%s' "$x"	1	8	0	Error
+Bash	hard	pipeline	set -o pipefail; false | true; printf '%s' "$?"	1	0	2	127
+PowerShell	easy	strings	"abc".Length	3	2	4	abc
+PowerShell	easy	operators	17 % 5	2	3	3.4	0
+PowerShell	medium	pipeline	(1..5 | Where-Object { $_ % 2 -eq 0 }).Count	2	3	5	0
+PowerShell	medium	hashtable	$h=@{a=3;b=4}; $h["a"]+$h["b"]	7	12	3	4
+PowerShell	hard	scope	$x=1; & { $x=7 }; $x	1	7	0	Error
+PowerShell	hard	objects	$a=[pscustomobject]@{N=1};$b=$a;$b.N=8;$a.N	8	1	0	Error
+Assembly	easy	registers	mov eax, 5\ninc eax	6	5	4	0
+Assembly	easy	arithmetic	mov eax, 9\nsub eax, 4	5	13	4	9
+Assembly	medium	bits	mov eax, 15\nand eax, 6	6	15	9	0
+Assembly	medium	bits	mov eax, 4\nshl eax, 2	16	8	2	4
+Assembly	hard	registers	mov eax, 256\nmov al, 7	263	7	256	1792
+Assembly	hard	flags	mov eax, 4294967295\nadd eax, 1\nadc eax, 5	6	5	0	4294967295
+Haskell	easy	lists	main = print (length [2,4,6])	3	2	6	0
+Haskell	easy	tuples	main = print (snd (3,7))	7	3	10	(3,7)
+Haskell	medium	folds	main = print (foldr (-) 0 [1,2,3])	2	-6	6	-2
+Haskell	medium	lists	main = print (take 4 (cycle [1,2]))	[1,2,1,2]	[1,2,3,4]	[1,2]	[2,1,2,1]
+Haskell	hard	monads	main = print (Nothing >>= (\x -> Just (x+1)) :: Maybe Int)	Nothing	Just 1	Just 0	Error
+Haskell	hard	laziness	main = print (fst (5,undefined))	5	undefined	0	Error
+Elixir	easy	strings	IO.puts(String.length("abc"))	3	2	4	abc
+Elixir	easy	operators	IO.puts(rem(17,5))	2	3	5	0
+Elixir	medium	collections	IO.inspect(Enum.filter([1,2,3,4],fn x -> rem(x,2)==0 end))	[2, 4]	[1, 3]	[1, 2, 3, 4]	[]
+Elixir	medium	patterns	{a,b}={2,3};IO.puts(a*b)	6	5	2	3
+Elixir	hard	immutability	a=%{x: 1};b=Map.put(a,:x,5);IO.puts(a.x+b.x)	6	10	2	5
+Elixir	hard	streams	IO.inspect(1..10 |> Stream.map(&(&1*2)) |> Enum.take(3))	[2, 4, 6]	[1, 2, 3]	[2, 4, 6, 8]	[6]
+Zig	easy	arithmetic	// Inside main\nconst x:u32=17; std.debug.print("{d}",.{x%5});	2	3	5	0
+Zig	easy	bits	// Inside main\nconst x:u8=6; std.debug.print("{d}",.{x & 3});	2	6	3	0
+Zig	medium	optionals	// Inside main\nconst x:?u32=null;std.debug.print("{d}",.{x orelse 9});	9	null	0	1
+Zig	medium	arrays	// Inside main\nconst a=[_]u32{2,4,6};std.debug.print("{d}",.{a.len});	3	2	6	0
+Zig	hard	overflow	// Inside main\nconst a:u8=255; std.debug.print("{d}",.{a +% 1});	0	256	255	Error
+Zig	hard	errors	// Inside main\nconst x:error{Fail}!u32=error.Fail; std.debug.print("{d}",.{x catch 8});	8	0	Fail	Error
+Solidity	easy	arithmetic	function f() external pure returns(uint){return 17%5;}	2	3	5	0
+Solidity	easy	bools	function f() external pure returns(bool){return 2>3;}	false	true	0	1
+Solidity	medium	bits	function f() external pure returns(uint){return uint(6)&uint(3);}	2	6	3	0
+Solidity	medium	tuples	function f() external pure returns(uint){(uint a,uint b)=(3,5);return a+b;}	8	15	3	5
+Solidity	hard	overflow	function f() external pure returns(uint8){uint8 x=255;unchecked{x+=1;}return x;}	0	255	256	Revert
+Solidity	hard	integer-division	function f() external pure returns(int){int x=-7;return x/3;}	-2	-3	2	0
+Julia	easy	strings	print(length("abc"))	3	2	4	abc
+Julia	easy	operators	print(17%5)	2	3	5	0
+Julia	medium	arrays	print(sum([1,2,3].^2))	14	6	9	36
+Julia	medium	dictionaries	d=Dict(:a=>3);print(get(d,:b,8))	8	3	nothing	0
+Julia	hard	dispatch	f(x::Number)=1;f(x::Int)=2;print(f(3))	2	1	0	Error
+Julia	hard	views	a=[1,2,3];v=view(a,2:3);v[1]=8;print(a[2])	8	2	3	1
+MATLAB	easy	strings	disp(length('abc'))	3	2	4	abc
+MATLAB	easy	arrays	disp(numel([1 2;3 4]))	4	2	8	1
+MATLAB	medium	vectorization	disp(sum([1 2 3].^2))	14	6	9	36
+MATLAB	medium	indexing	A=[1 2;3 4];disp(A(3))	2	3	4	1
+MATLAB	hard	broadcasting	disp(sum(sum([1;2]+[3 4])))	20	10	14	18
+MATLAB	hard	logical-indexing	A=[1 2 3 4];A(A>2)=0;disp(sum(A))	3	7	10	0
+TypeScript	easy	tuples	const t: [string, number] = ["x", 7]; console.log(t[1]);	7	x	1	undefined
+TypeScript	medium	optional-chaining	const obj: {a?: number} = {}; console.log(obj.a ?? 42);	42	0	null	undefined
+TypeScript	hard	discriminated-union	type Shape = {kind:"circle",r:number}|{kind:"square",side:number};\nfunction size(s:Shape){return s.kind==="square"?s.side:s.r;}\nconsole.log(size({kind:"square",side:6}));	6	0	square	undefined
+Kotlin	easy	ranges	println((2..5).count())	4	3	5	2
+Kotlin	medium	collections	println(listOf(2,5,8).filter { it > 4 }.sum())	13	15	8	2
+Kotlin	hard	lazy	val x by lazy { print("A"); 7 }\nprint("B"); print(x); print(x)	BA77	AB77	BA7A7	B77
+Dart	easy	interpolation	void main(){var n=4; print("x${n+1}");}	x5	x4	5	xn+1
+Dart	medium	null-awareness	void main(){int? x; print(x ?? 9);}	9	null	0	undefined
+Dart	hard	closures	void main(){int n=0; int next()=>++n; print(next()+next());}	3	2	4	0
+Lua	easy	table-index	local t={10,20,30}; print(t[2])	20	10	30	nil
+Lua	medium	multiple-return	local function f() return 3,7 end; local a,b=f(); print(b-a)	4	10	-4	3
+Lua	hard	metatables	local t=setmetatable({}, {__index=function(_,k) return #k end}); print(t.hello)	5	nil	hello	0
+R	easy	vector-length	cat(length(c(4,7,9,12)))	4	12	3	32
+R	medium	vector-filter	x <- c(1,4,7,10); cat(sum(x[x>5]))	17	22	11	7
+R	hard	lexical-scope	x <- 4; f <- local({x <- 8; function(y) x+y}); cat(f(3))	11	7	3	8
+Scala	easy	strings	println("code".take(2))	co	de	code	2
+Scala	medium	options	println(Option.empty[Int].getOrElse(14))	14	None	0	null
+Scala	hard	pattern-match	val x: Either[String,Int] = Right(5); println(x.fold(_.length, _*3))	15	5	Right(15)	3
+Perl	easy	length	print length("code");	4	5	code	0
+Perl	medium	hashes	my %h=(a=>4,b=>7); print $h{a}+$h{b};	11	7	4	0
+Perl	hard	reference	my $a=[2,3]; my $b=$a; $b->[0]=9; print $a->[0];	9	2	3	0
+PowerShell	easy	range	(2..6).Count	5	4	6	2
+PowerShell	medium	hashes	$x=@{a=2;b=8}; $x.a+$x.b	10	2	8	0
+PowerShell	hard	pipeline	(1..6 | Where-Object { $_ % 2 -eq 0 } | Measure-Object -Sum).Sum	12	21	9	6
+Haskell	easy	reverse	main = putStrLn (reverse "abc")	cba	abc	3	["c","b","a"]
+Haskell	medium	list-comprehension	main = print (sum [x*x | x <- [1..4], even x])	20	30	6	10
+Haskell	hard	fold	main = print (foldr (-) 0 [1,2,3])	2	-6	0	6
+Elixir	easy	tuple	IO.puts(elem({:ok, 7}, 1))	7	ok	1	nil
+Elixir	medium	pipeline	IO.puts([1,2,3] |> Enum.map(&(&1 * 2)) |> Enum.sum())	12	6	9	3
+Elixir	hard	pattern-match	f = fn {:ok, n} -> n*n; {:error, _} -> 0 end\nIO.puts(f.({:ok, 6}))	36	6	0	ok
+Zig	easy	array-length	const std=@import("std"); pub fn main() void { const a=[_]u8{2,3,4,5}; std.debug.print("{d}", .{a.len}); }	4	5	3	2
+Zig	medium	optional	const std=@import("std"); pub fn main() void { const a:?u32=null; std.debug.print("{d}", .{a orelse 12}); }	12	0	null	undefined
+Zig	hard	wrapping	const std=@import("std"); pub fn main() void {const x:u8=250; std.debug.print("{d}", .{x +% 10});}	4	260	255	0
+Julia	easy	indexing	print([3,5,8][2])	5	3	8	2
+Julia	medium	broadcasting	print(sum([1,2,3].^2))	14	36	6	12
+Julia	hard	multiple-dispatch	f(x::Int)=x+2; f(x::String)=length(x); print(f(3)+f("abc"))	8	6	5	3
+MATLAB	easy	matrix-size	A=[1 2;3 4;5 6]; disp(size(A,1))	3	2	6	1
+MATLAB	medium	elementwise	disp(sum([1 2 3].^2))	14	36	6	12
+MATLAB	hard	logical-index	A=[2 5 8 11]; disp(sum(A(mod(A,2)==1)))	16	10	26	13
+Swift	easy	range	print((1...4).count)	4	3	5	1
+Swift	medium	optional	let x: Int? = nil; print(x ?? 11)	11	nil	0	Optional(11)
+Swift	hard	value-semantics	var a=[1,2]; var b=a; b.append(3); print(a.count)	2	3	1	0
+Ruby	easy	strings	puts "world".reverse	dlrow	world	5	w
+Ruby	medium	blocks	puts [1,2,3,4].select(&:even?).sum	6	10	2	4
+Ruby	hard	closures	def counter; n=0; -> { n+=1 }; end; c=counter; puts c.call+c.call	3	2	4	0
+PHP	easy	concatenation	<?php echo "x" . (2+3); ?>	x5	x23	5	x
+PHP	medium	arrays	<?php echo array_sum(array_filter([1,2,3,4],fn($x)=>$x%2===0)); ?>	6	10	4	2
+PHP	hard	closures	<?php $x=3; $f=function() use ($x){ return $x+1; }; $x=9; echo $f(); ?>	4	10	3	9
+Solidity	easy	arithmetic	function f() public pure returns(uint){return 17%5;}	2	3	5	17
+Solidity	medium	array-length	function f() public pure returns(uint){uint[4] memory a; return a.length;}	4	0	32	128
+Solidity	hard	checked-arithmetic	// Solidity 0.8+\nfunction f() public pure returns(uint8){uint8 x=255; unchecked { x+=2; } return x;}	1	257	255	0
+Bash	easy	string-length	s=hello; echo "${#s}"	5	hello	4	0
+Bash	medium	array-expansion	a=(a b c); echo "${a[1]}${a[2]}"	bc	ab	ac	abc
+Bash	hard	parameter-expansion	x=archive.tar.gz; echo "${x%%.*}"	archive	archive.tar	gz	tar.gz
+SQL	easy	case	SELECT CASE WHEN 3<5 THEN 'yes' ELSE 'no' END;	yes	no	3	5
+SQL	medium	coalesce	SELECT COALESCE(NULL, NULL, 8, 9);	8	9	NULL	0
+SQL	hard	window	SELECT v FROM (SELECT v, DENSE_RANK() OVER (ORDER BY v DESC) AS r FROM (SELECT 4 AS v UNION ALL SELECT 8 UNION ALL SELECT 8)) WHERE r=2;	4	8	2	NULL

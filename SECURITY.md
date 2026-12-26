@@ -1,0 +1,4 @@
+# Security reporting and deployment scope
+CodeAndOS is a self-study application for local use and controlled staging, not an independently certified secure public service. Report vulnerabilities privately to the project maintainer, including reproducible steps on an authorized test environment; do not post credentials, account records or provider keys. Use the included issue reproduction tests only on systems you are authorized to test.
+
+Before a public deployment, complete the remaining items in AUDIT-STATUS.md. Use a dedicated OS account, trusted TLS reverse proxy, firewall, private state and secret files, backups and monitoring. Provider requests may transmit selected study topic/language and question exclusions to the configured AI service. Passwords are hashed; no API exposes hashes or MFA secret material. Profile export and deletion are available for regular users; maintain a documented backup retention and deletion procedure.

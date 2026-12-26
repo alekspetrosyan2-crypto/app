@@ -1,0 +1,50 @@
+Topic,Total,V18Expansion,V19Expansion
+Python,166,120,43
+JavaScript,166,120,43
+TypeScript,165,120,43
+C,166,120,43
+C++,166,120,43
+C#,165,120,43
+Java,165,120,43
+Go,166,120,43
+Rust,166,120,43
+Swift,141,120,19
+Kotlin,141,120,19
+PHP,165,120,43
+Ruby,141,120,19
+Dart,165,120,43
+Lua,165,120,43
+R,165,120,43
+Scala,165,120,43
+Perl,141,120,19
+Bash,165,120,43
+PowerShell,165,120,43
+Haskell,141,120,19
+Elixir,138,120,16
+Zig,162,120,40
+Julia,165,120,43
+MATLAB,162,120,40
+HTML,122,120,0
+CSS,122,120,0
+SQL,122,120,0
+Assembly,122,120,0
+Solidity,165,120,43
+Linux,126,120,0
+Linux Mint,136,130,0
+macOS,136,130,0
+Ubuntu,136,130,0
+Debian,136,130,0
+Kali Linux,136,130,0
+Fedora,136,130,0
+Arch Linux,136,130,0
+Parrot OS,136,130,0
+FreeBSD,136,130,0
+Cybersecurity,123,120,0
+Networking,123,120,0
+DevOps,123,120,0
+AWS,122,120,0
+Docker,123,120,0
+Kubernetes,123,120,0
+Git,123,120,0
+GitHub,123,120,0
+Terraform,123,120,0

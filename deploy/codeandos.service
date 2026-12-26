@@ -1,0 +1,20 @@
+[Unit]
+Description=CodeAndOS staged learning server
+After=network.target
+[Service]
+Type=simple
+User=codeandos
+Group=codeandos
+WorkingDirectory=/opt/codeandos
+EnvironmentFile=/etc/codeandos/codeandos.env
+ExecStart=/usr/bin/python3 /opt/codeandos/server.py
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+StateDirectory=codeandos
+ReadWritePaths=/var/lib/codeandos
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,50 @@
+Topic,Easy,Medium,Hard
+Python,292,177,107
+JavaScript,302,237,136
+TypeScript,50,99,52
+C,63,70,69
+C++,62,80,100
+C#,144,313,143
+Java,54,128,88
+Go,108,93,113
+Rust,93,177,132
+Swift,47,47,47
+Kotlin,46,46,47
+PHP,202,399,45
+Ruby,47,46,47
+Dart,47,47,47
+Lua,46,47,47
+R,46,47,47
+Scala,47,47,47
+Perl,45,47,47
+Bash,49,50,50
+PowerShell,47,47,47
+Assembly,40,39,39
+SQL,242,72,78
+HTML,215,67,35
+CSS,171,89,35
+Haskell,46,47,47
+Elixir,47,47,47
+Zig,46,47,47
+Solidity,47,47,47
+Julia,45,46,47
+MATLAB,46,46,47
+Linux,194,62,57
+Linux Mint,121,30,39
+macOS,19,22,25
+Ubuntu,121,30,39
+Debian,121,30,39
+Kali Linux,121,30,39
+Fedora,121,30,39
+Arch Linux,121,30,39
+Parrot OS,121,30,39
+FreeBSD,19,22,25
+Cybersecurity,133,25,18
+Networking,43,54,17
+DevOps,31,20,15
+AWS,574,214,36
+Docker,13,23,8
+Kubernetes,22,10,10
+Git,71,11,7
+GitHub,7,15,7
+Terraform,16,24,8
